@@ -1036,7 +1036,7 @@ function initBioCanvas() {
 }
 
 /* ==========================================================================
-   3. SCIENTIFIC STATION WELCOME SEQUENCE (Snappy, Fluid, Instant-Skip on Click)
+   3. SCIENTIFIC STATION WELCOME SEQUENCE (Ritmo Natural de Leitura Humana)
    ========================================================================== */
 function initStationWelcome() {
     const output = document.getElementById('terminal-output');
@@ -1055,13 +1055,13 @@ function initStationWelcome() {
 
     let currentLineIdx = 0;
     let isFinished = false;
-    let activeInterval = null;
+    let activeTimeout = null;
 
     // Fast-forward on click: se o visitante clicar no terminal, exibe tudo imediatamente sem esperar
     function completeImmediately() {
         if (isFinished) return;
         isFinished = true;
-        if (activeInterval) clearInterval(activeInterval);
+        if (activeTimeout) clearTimeout(activeTimeout);
         output.innerHTML = '';
         messages.forEach(item => {
             const row = document.createElement('div');
@@ -1120,32 +1120,40 @@ function initStationWelcome() {
         // Suporte completo a caracteres Unicode e emojis reais sem quebra de surrogate
         const chars = Array.from(item.text);
         let charIdx = 0;
-        const chunkSize = 2; // Digita 2 caracteres por tick para fluidez rápida e responsiva
 
-        activeInterval = setInterval(() => {
-            if (isFinished) {
-                clearInterval(activeInterval);
-                return;
-            }
+        function typeNextChar() {
+            if (isFinished) return;
 
             if (charIdx < chars.length) {
-                const nextChars = chars.slice(charIdx, charIdx + chunkSize).join('');
-                textSpan.textContent += nextChars;
-                charIdx += chunkSize;
+                const ch = chars[charIdx];
+                textSpan.textContent += ch;
+                charIdx++;
                 output.scrollTop = output.scrollHeight;
+
+                // Ritmo de leitura humana: velocidade estável com pausas naturais de pontuação
+                let delay = 32; // Cadência base calibrada para leitura simultânea confortável
+                if (charIdx === 1) {
+                    delay = 140; // Pausa sutil após o ícone/emoji inicial
+                } else if (ch === '.' || ch === '\u00B7' || ch === ':') {
+                    delay = 180; // Pausa para respiração e assimilação do ponto ou separador
+                } else if (ch === ',' || ch === ';') {
+                    delay = 100; // Pausa breve de vírgula
+                }
+
+                activeTimeout = setTimeout(typeNextChar, delay);
             } else {
-                clearInterval(activeInterval);
                 cursorSpan.remove();
                 currentLineIdx++;
                 playBioBeep(520, 0.02);
-                setTimeout(renderNextLine, 120);
+                activeTimeout = setTimeout(renderNextLine, 320);
             }
-        }, 12);
+        }
 
+        typeNextChar();
         output.scrollTop = output.scrollHeight;
     }
 
-    setTimeout(renderNextLine, 200);
+    activeTimeout = setTimeout(renderNextLine, 300);
 }
 
 /* ==========================================================================
