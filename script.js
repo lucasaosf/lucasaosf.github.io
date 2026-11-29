@@ -47,7 +47,10 @@ function playBioBeep(freq = 440, duration = 0.06, type = 'sine') {
         const AudioContext = window.AudioContext || window.webkitAudioContext;
         if (!AudioContext) return;
         if (!audioCtx) audioCtx = new AudioContext();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
+        if (audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+            return;
+        }
 
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
@@ -76,7 +79,10 @@ function playFrogCroak() {
         const AudioContext = window.AudioContext || window.webkitAudioContext;
         if (!AudioContext) return;
         if (!audioCtx) audioCtx = new AudioContext();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
+        if (audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+            return;
+        }
 
         const now = audioCtx.currentTime;
         [0, 0.08].forEach(offset => {
@@ -236,8 +242,8 @@ function initBioCanvas() {
     }, { passive: true });
 
     const organisms = [];
-    // População densa e fluida (60 FPS travado com zero GC)
-    const count = width > 1024 ? 1200 : (width > 600 ? 800 : 500);
+    // População ultra-otimizada (60/120 FPS travado sem sobrecarga de CPU/GPU em mobile ou desktop)
+    const count = width > 1024 ? 65 : (width > 600 ? 42 : 26);
 
     class Organism {
         constructor(id, total) {
@@ -955,11 +961,14 @@ function initBioCanvas() {
 }
 
 /* ==========================================================================
-   3. SCIENTIFIC STATION WELCOME SEQUENCE (Clean, elegant, no strange symbols)
+   3. SCIENTIFIC STATION WELCOME SEQUENCE (Snappy, Fluid, Instant-Skip on Click)
    ========================================================================== */
 function initStationWelcome() {
     const output = document.getElementById('terminal-output');
+    const terminalWindow = document.querySelector('.terminal-window');
     if (!output) return;
+
+    output.innerHTML = '';
 
     const messages = [
         { text: '\u{1F33F} Bem-vindo ao acervo cient\u00EDfico e portf\u00F3lio profissional de Lucas A\u00F8sf', gold: true },
@@ -969,42 +978,99 @@ function initStationWelcome() {
         { text: '\u{1F4CD} Ampla experi\u00EAncia de campo, taxonomia cl\u00E1ssica, automa\u00E7\u00E3o de dados, laudos t\u00E9cnicos e publica\u00E7\u00F5es cient\u00EDficas', ok: true }
     ];
 
-    let idx = 0;
+    let currentLineIdx = 0;
+    let isFinished = false;
+    let activeInterval = null;
+
+    // Fast-forward on click: se o visitante clicar no terminal, exibe tudo imediatamente sem esperar
+    function completeImmediately() {
+        if (isFinished) return;
+        isFinished = true;
+        if (activeInterval) clearInterval(activeInterval);
+        output.innerHTML = '';
+        messages.forEach(item => {
+            const row = document.createElement('div');
+            row.style.marginBottom = '0.45rem';
+            row.style.lineHeight = '1.6';
+            let className = 'terminal-output-text';
+            if (item.ok) className += ' terminal-output-ok';
+            if (item.gold) className += ' terminal-output-gold';
+            row.className = className;
+            row.textContent = item.text;
+            output.appendChild(row);
+        });
+        const promptRow = document.createElement('div');
+        promptRow.className = 'terminal-prompt-line';
+        promptRow.style.marginTop = '0.35rem';
+        promptRow.innerHTML = '<span class="terminal-prompt">&gt;</span><span class="typing-cursor"></span>';
+        output.appendChild(promptRow);
+        output.scrollTop = output.scrollHeight;
+    }
+
+    if (terminalWindow) {
+        terminalWindow.addEventListener('click', completeImmediately, { once: true });
+    }
 
     function renderNextLine() {
-        if (idx >= messages.length) return;
+        if (isFinished) return;
+        if (currentLineIdx >= messages.length) {
+            isFinished = true;
+            const promptRow = document.createElement('div');
+            promptRow.className = 'terminal-prompt-line';
+            promptRow.style.marginTop = '0.35rem';
+            promptRow.innerHTML = '<span class="terminal-prompt">&gt;</span><span class="typing-cursor"></span>';
+            output.appendChild(promptRow);
+            output.scrollTop = output.scrollHeight;
+            return;
+        }
 
-        const item = messages[idx];
+        const item = messages[currentLineIdx];
         const row = document.createElement('div');
-        row.style.marginBottom = '0.55rem';
+        row.style.marginBottom = '0.45rem';
         row.style.lineHeight = '1.6';
 
         let className = 'terminal-output-text';
         if (item.ok) className += ' terminal-output-ok';
         if (item.gold) className += ' terminal-output-gold';
-
         row.className = className;
+
+        const textSpan = document.createElement('span');
+        const cursorSpan = document.createElement('span');
+        cursorSpan.className = 'typing-cursor';
+
+        row.appendChild(textSpan);
+        row.appendChild(cursorSpan);
         output.appendChild(row);
 
-        // Natural typing effect for header welcome
+        // Suporte completo a caracteres Unicode e emojis reais sem quebra de surrogate
+        const chars = Array.from(item.text);
         let charIdx = 0;
-        const text = item.text;
-        const timer = setInterval(() => {
-            if (charIdx < text.length) {
-                row.textContent += text.charAt(charIdx);
-                charIdx++;
-            } else {
-                clearInterval(timer);
-                idx++;
-                playBioBeep(520, 0.03);
-                setTimeout(renderNextLine, 350);
+        const chunkSize = 2; // Digita 2 caracteres por tick para fluidez rápida e responsiva
+
+        activeInterval = setInterval(() => {
+            if (isFinished) {
+                clearInterval(activeInterval);
+                return;
             }
-        }, 18);
+
+            if (charIdx < chars.length) {
+                const nextChars = chars.slice(charIdx, charIdx + chunkSize).join('');
+                textSpan.textContent += nextChars;
+                charIdx += chunkSize;
+                output.scrollTop = output.scrollHeight;
+            } else {
+                clearInterval(activeInterval);
+                cursorSpan.remove();
+                currentLineIdx++;
+                playBioBeep(520, 0.02);
+                setTimeout(renderNextLine, 120);
+            }
+        }, 12);
 
         output.scrollTop = output.scrollHeight;
     }
 
-    setTimeout(renderNextLine, 400);
+    setTimeout(renderNextLine, 200);
 }
 
 /* ==========================================================================
