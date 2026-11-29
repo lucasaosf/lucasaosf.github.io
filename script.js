@@ -127,7 +127,6 @@ function initBioCanvas() {
     const canvas = document.getElementById('bio-canvas');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    let renderCtx = ctx;
     let isPageVisible = true;
     document.addEventListener('visibilitychange', () => {
         isPageVisible = !document.hidden;
@@ -247,9 +246,8 @@ function initBioCanvas() {
     }, { passive: true });
 
     const organisms = [];
-    // População ultra-otimizada (60/120 FPS travado sem sobrecarga de CPU/GPU em mobile ou desktop)
-    // População original densa (1200 organismos no desktop) acelerada via GPU Sprite Atlas (60/120 FPS cravados)
-    const count = width > 1024 ? 1200 : (width > 600 ? 800 : 500);
+    // População densa e volumosa com nado procedural 100% contínuo e fluidez máxima
+    const count = width > 1024 ? 500 : (width > 600 ? 320 : 180);
 
     class Organism {
         constructor(id, total) {
@@ -265,27 +263,23 @@ function initBioCanvas() {
             this.targetAngle = this.angle;
             this.cos = Math.cos(this.angle);
             this.sin = Math.sin(this.angle);
-            // Velocidade calibrada: cadencia biologica equilibrada (nem rapido, nem lento)
+            // Velocidade equilibrada para nado orgânico suave
             this.speed = Math.random() * 0.35 + 0.65;
 
             // Metamorfose Anura Realista (Gosner 25 - 46):
-            // 0: Girino apode com espiral intestinal, miotomos e nadadeiras (Gosner 25) (~40%)
-            // 1: Girino com membros posteriores e membrana natatoria (Gosner 37-39) (~30%)
-            // 2: Imago metamorfico com 4 membros e cauda em reabsorcao (Gosner 42-44) (~18%)
-            // 3: Jovem perereca Hylidae com ventosas, sem cauda e pernada sincrona (Gosner 46) (~12%)
             const stageRatio = this.id / this.total;
             if (stageRatio < 0.40) {
-                this.stage = 0;
+                this.stage = 0; // Girino clássico ápode (~40%)
             } else if (stageRatio < 0.70) {
-                this.stage = 1;
+                this.stage = 1; // Girino com patas posteriores (~30%)
             } else if (stageRatio < 0.88) {
-                this.stage = 2;
+                this.stage = 2; // Imago metamórfico (~18%)
             } else {
-                this.stage = 3;
+                this.stage = 3; // Jovem perereca Hylidae (~12%)
             }
 
             const depth = Math.random();
-            this.isDeep = depth < 0.44; // Camada de fundo suave para profundidade optica
+            this.isDeep = depth < 0.44; // Camada de fundo suave para profundidade óptica
             if (this.isDeep) {
                 this.size = Math.random() * 1.4 + 2.8;
                 this.alpha = Math.random() * 0.16 + 0.14;
@@ -299,7 +293,6 @@ function initBioCanvas() {
 
             this.tailLength = this.stage === 2 ? this.size * 1.6 : this.size * 3.4;
             this.wigglePhase = Math.random() * Math.PI * 2;
-            // Frequencia de batimento caudal e pernada calibradas de forma natural
             this.wiggleSpeed = this.stage === 3 ? (Math.random() * 0.05 + 0.055) : (Math.random() * 0.08 + 0.085);
             this.turnTimer = Math.floor(Math.random() * 110) + 40;
             this.scatterTimer = 0;
@@ -313,17 +306,12 @@ function initBioCanvas() {
         }
 
         setupColors() {
-            // Cores pre-computadas por organismo (evita GC allocations)
             const aStr = this.alpha.toFixed(2);
             const aFinStr = (this.alpha * 0.35).toFixed(2);
             const aViscStr = (this.alpha * 0.42).toFixed(2);
             const aCoreStr = (this.alpha * 0.26).toFixed(2);
             const aIrisStr = (this.alpha * 0.85).toFixed(2);
-            const aSpotStr = (this.alpha * 0.48).toFixed(2);
-            const aWebStr = (this.alpha * 0.30).toFixed(2);
-            const aMyoStr = (this.alpha * 0.32).toFixed(2);
 
-            // Paleta biologica de Mata Atlantica (tons olivaceos / dourados-bronze)
             this.baseColor = this.isGold
                 ? 'rgba(214, 178, 70, ' + aStr + ')'
                 : 'rgba(64, 185, 140, ' + aStr + ')';
@@ -340,32 +328,28 @@ function initBioCanvas() {
                 ? 'rgba(255, 225, 110, ' + aIrisStr + ')'
                 : 'rgba(140, 245, 200, ' + aIrisStr + ')';
             this.pupilColor = 'rgba(5, 15, 10, 0.95)';
-            this.spotColor = this.isGold
-                ? 'rgba(130, 90, 25, ' + aSpotStr + ')'
-                : 'rgba(15, 52, 34, ' + aSpotStr + ')';
-            this.webColor = this.isGold
-                ? 'rgba(214, 178, 70, ' + aWebStr + ')'
-                : 'rgba(64, 185, 140, ' + aWebStr + ')';
-            this.myoColor = this.isGold
-                ? 'rgba(150, 110, 35, ' + aMyoStr + ')'
-                : 'rgba(20, 72, 48, ' + aMyoStr + ')';
         }
 
         update(dt = 1.0) {
             // 1. Reacao a perturbacoes na agua (toque / clique com dispersao agil)
-            for (let s = 0; s < shockwaves.length; s++) {
-                const sw = shockwaves[s];
-                const dx = this.x - sw.x;
-                const dy = this.y - sw.y;
-                const dist = Math.hypot(dx, dy);
-
-                if (dist < sw.radius + 20 && dist > sw.radius - 16) {
-                    const awayAngle = Math.atan2(dy, dx);
-                    this.angle = awayAngle + (Math.random() - 0.5) * 1.4;
-                    this.targetAngle = this.angle + (Math.random() - 0.5) * 0.8;
-                    this.speed = Math.max(this.speed, 2.0 + Math.random() * 0.5);
-                    this.scatterTimer = Math.floor(Math.random() * 60) + 30;
-                    break;
+            if (shockwaves.length > 0) {
+                for (let s = 0; s < shockwaves.length; s++) {
+                    const sw = shockwaves[s];
+                    const dx = this.x - sw.x;
+                    const dy = this.y - sw.y;
+                    const d2 = dx * dx + dy * dy;
+                    const maxR = sw.radius + 20;
+                    if (d2 < maxR * maxR) {
+                        const dist = Math.sqrt(d2);
+                        if (dist > sw.radius - 16) {
+                            const awayAngle = Math.atan2(dy, dx);
+                            this.angle = awayAngle + (Math.random() - 0.5) * 1.4;
+                            this.targetAngle = this.angle + (Math.random() - 0.5) * 0.8;
+                            this.speed = Math.max(this.speed, 2.0 + Math.random() * 0.5);
+                            this.scatterTimer = Math.floor(Math.random() * 60) + 30;
+                            break;
+                        }
+                    }
                 }
             }
 
@@ -376,9 +360,10 @@ function initBioCanvas() {
             } else if (mouseInPond && !isTouchInteraction) {
                 const dx = mouseX - this.x;
                 const dy = mouseY - this.y;
-                const dist = Math.hypot(dx, dy);
+                const d2 = dx * dx + dy * dy;
 
-                if (dist < 380 && dist > 55) {
+                if (d2 < 144400 && d2 > 3025) { // 380px max, 55px min
+                    const dist = Math.sqrt(d2);
                     const toMouse = Math.atan2(dy, dx);
                     let diff = toMouse - this.angle;
                     while (diff < -Math.PI) diff += Math.PI * 2;
@@ -397,9 +382,9 @@ function initBioCanvas() {
             this.cos = Math.cos(this.angle);
             this.sin = Math.sin(this.angle);
 
-            // 3. Propulsao biomecanica real escalada por delta-time
+            // 3. Propulsao biomecanica real com nado continuo 100% fluido
             if (this.stage === 3) {
-                // Pererequinha adulta: nado por pernada sincronizada (kick & glide)
+                // Pererequinha adulta: nado sincronizado (kick & glide)
                 this.kickPhase += this.kickSpeed * dt;
                 const kickCycle = Math.sin(this.kickPhase);
                 const burst = kickCycle > 0.20 ? (kickCycle - 0.20) * 1.35 : 0;
@@ -408,14 +393,14 @@ function initBioCanvas() {
                 this.y += this.sin * currentSpeed * dt;
                 this.wigglePhase += this.wiggleSpeed * 0.70 * dt;
             } else {
-                // Girinos e Imagos: propulsao ondulante moderada e suave com cauda
+                // Girinos e Imagos: propulsao ondulante com cauda continua
                 this.x += this.cos * this.speed * dt;
                 this.y += this.sin * this.speed * dt;
                 this.wigglePhase += this.wiggleSpeed * (this.speed * 1.05 + 0.25) * dt;
                 this.kickPhase += this.kickSpeed * dt;
             }
 
-            // Damping suave para velocidade de cruzeiro equilibrada (nem muito rapido nem lento)
+            // Damping suave para velocidade de cruzeiro equilibrada
             if (this.speed > 0.95) {
                 this.speed = 0.95 + (this.speed - 0.95) * Math.pow(0.92, dt);
             }
@@ -442,24 +427,14 @@ function initBioCanvas() {
         }
 
         draw() {
-            const phase = this.stage === 3 ? this.kickPhase : this.wigglePhase;
-            const norm = ((phase % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-            const frame = Math.min(FRAMES_PER_CYCLE - 1, Math.floor((norm / (Math.PI * 2)) * FRAMES_PER_CYCLE));
-            const row = (this.stage * 4) + (this.isDeep ? 2 : 0) + (this.isGold ? 1 : 0);
-
-            const sx = frame * CELL_SIZE;
-            const sy = row * CELL_SIZE;
-            const drawSize = (this.size / 6.0) * CELL_SIZE;
-
             ctx.setTransform(this.cos, this.sin, -this.sin, this.cos, this.x, this.y);
-            ctx.drawImage(atlasCanvas, sx, sy, CELL_SIZE, CELL_SIZE, -drawSize / 2, -drawSize / 2, drawSize, drawSize);
-        }
 
-        drawTo(c) {
-            renderCtx = c;
             if (this.isDeep) {
                 this.drawDeep();
-            } else if (this.stage === 3) {
+                return;
+            }
+
+            if (this.stage === 3) {
                 this.drawAdultFrog();
             } else if (this.stage === 2) {
                 this.drawImago();
@@ -468,516 +443,249 @@ function initBioCanvas() {
             } else {
                 this.drawClassicTadpole();
             }
-            renderCtx = ctx;
         }
 
         // Camada de profundidade: silhueta suave e leve
         drawDeep() {
-            const wave = Math.sin(this.wigglePhase) * 1.4;
+            const wave = Math.sin(this.wigglePhase) * 1.5;
+            ctx.fillStyle = this.baseColor;
+
             if (this.stage === 3) {
                 // Pererequinha no fundo
-                renderCtx.beginPath();
-                renderCtx.ellipse(0, 0, this.size * 1.25, this.size * 0.85, 0, 0, Math.PI * 2);
-                renderCtx.fillStyle = this.baseColor;
-                renderCtx.fill();
+                ctx.beginPath();
+                ctx.ellipse(0, 0, this.size * 1.25, this.size * 0.85, 0, 0, Math.PI * 2);
+                ctx.fill();
 
                 const kick = Math.sin(this.kickPhase);
                 const ext = kick > 0 ? kick * (this.size * 1.1) : 0;
-                renderCtx.strokeStyle = this.baseColor;
-                renderCtx.lineWidth = 1.1;
-                renderCtx.beginPath();
-                renderCtx.moveTo(-this.size * 0.4, -this.size * 0.55);
-                renderCtx.lineTo(-this.size * 1.1 - ext, -this.size * 0.90);
-                renderCtx.moveTo(-this.size * 0.4, this.size * 0.55);
-                renderCtx.lineTo(-this.size * 1.1 - ext, this.size * 0.90);
-                renderCtx.stroke();
+                ctx.strokeStyle = this.baseColor;
+                ctx.lineWidth = 1.1;
+                ctx.beginPath();
+                ctx.moveTo(-this.size * 0.4, -this.size * 0.55);
+                ctx.lineTo(-this.size * 1.1 - ext, -this.size * 0.90);
+                ctx.moveTo(-this.size * 0.4, this.size * 0.55);
+                ctx.lineTo(-this.size * 1.1 - ext, this.size * 0.90);
+                ctx.stroke();
             } else {
-                // Girino no fundo
-                renderCtx.beginPath();
-                renderCtx.moveTo(-this.size * 0.6, 0);
+                // Girino no fundo com cauda continua
                 const tailLen = this.stage === 2 ? this.size * 1.5 : this.size * 3.3;
-                renderCtx.quadraticCurveTo(-tailLen * 0.55, wave, -tailLen, wave * 1.2);
-                renderCtx.strokeStyle = this.baseColor;
-                renderCtx.lineWidth = 1.1;
-                renderCtx.stroke();
+                ctx.beginPath();
+                ctx.ellipse(0, 0, this.size * 1.28, this.size * 0.86, 0, 0, Math.PI * 2);
+                ctx.fill();
 
-                renderCtx.beginPath();
-                renderCtx.ellipse(0, 0, this.size * 1.28, this.size * 0.86, 0, 0, Math.PI * 2);
-                renderCtx.fillStyle = this.baseColor;
-                renderCtx.fill();
+                ctx.strokeStyle = this.baseColor;
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.moveTo(-this.size * 0.6, 0);
+                ctx.quadraticCurveTo(-tailLen * 0.5, wave, -tailLen, wave * 1.25);
+                ctx.stroke();
             }
         }
 
-        // Cauda ondulante realista com notocorda, miotomos em chevron e nadadeiras translucidas
-        drawTail(length, segments = 6, finScale = 1.0) {
+        // Cauda ondulante realista com notocorda e nadadeiras translucidas contínuas
+        drawTail(length, segments = 5, finScale = 1.0) {
             const segLen = length / segments;
-            const pts = [{ x: -this.size * 0.72, y: 0 }];
-            for (let i = 1; i <= segments; i++) {
-                const wave = Math.sin(this.wigglePhase - i * 0.52) * (i * 1.30);
-                pts.push({ x: -this.size * 0.72 - (i * segLen), y: wave });
-            }
+            const wPhase = this.wigglePhase;
 
-            // 1. Nadadeira dorsal e ventral (membrana caudal translucida de anuro)
-            // A nadadeira dorsal em Hylidae se estende anterior sobre o terco posterior do corpo
-            renderCtx.beginPath();
-            renderCtx.moveTo(-this.size * 0.35, 0);
-            for (let i = 1; i < pts.length; i++) {
-                const arch = Math.sin((i / segments) * Math.PI);
-                const finHeight = arch * (this.size * 0.95 * finScale);
-                renderCtx.lineTo(pts[i].x, pts[i].y - finHeight);
-            }
-            const lastPt = pts[pts.length - 1];
-            renderCtx.lineTo(lastPt.x - 1.5, lastPt.y);
+            const x0 = -this.size * 0.7;
+            const w1 = Math.sin(wPhase - 0.5) * 1.3;
+            const w2 = Math.sin(wPhase - 1.0) * 2.8;
+            const w3 = Math.sin(wPhase - 1.5) * 4.6;
+            const w4 = Math.sin(wPhase - 2.0) * 6.5;
 
-            // Nadadeira ventral
-            for (let i = pts.length - 1; i >= 1; i--) {
-                const arch = Math.sin((i / segments) * Math.PI);
-                const finHeight = arch * (this.size * 0.85 * finScale);
-                renderCtx.lineTo(pts[i].x, pts[i].y + finHeight);
-            }
-            renderCtx.lineTo(-this.size * 0.70, 0);
-            renderCtx.closePath();
-            renderCtx.fillStyle = this.finColor;
-            renderCtx.fill();
+            const x1 = x0 - segLen;
+            const x2 = x0 - segLen * 2;
+            const x3 = x0 - segLen * 3;
+            const x4 = x0 - length;
 
-            // 2. Pontuacoes de melanoforos na nadadeira (padrao de camuflagem de girino)
-            if (this.size > 4.5) {
-                renderCtx.fillStyle = this.spotColor;
-                for (let i = 2; i < pts.length - 1; i += 2) {
-                    const arch = Math.sin((i / segments) * Math.PI);
-                    const fh = arch * (this.size * 0.50 * finScale);
-                    renderCtx.beginPath();
-                    renderCtx.arc(pts[i].x, pts[i].y - fh, Math.max(0.6, this.size * 0.08), 0, Math.PI * 2);
-                    renderCtx.arc(pts[i].x + 1.2, pts[i].y + fh * 0.7, Math.max(0.5, this.size * 0.07), 0, Math.PI * 2);
-                    renderCtx.fill();
-                }
-            }
+            // 1. Nadadeira dorsal e ventral translucida (nado ondulante continuo)
+            ctx.fillStyle = this.finColor;
+            ctx.beginPath();
+            ctx.moveTo(-this.size * 0.3, 0);
+            const fh1 = this.size * 0.85 * finScale;
+            const fh2 = this.size * 0.95 * finScale;
+            const fh3 = this.size * 0.65 * finScale;
 
-            // 3. Musculatura Caudal / Notocorda (feixe muscular robusto afunilado)
-            renderCtx.beginPath();
-            renderCtx.moveTo(pts[0].x, pts[0].y);
-            for (let i = 1; i < pts.length; i++) {
-                renderCtx.lineTo(pts[i].x, pts[i].y);
-            }
-            renderCtx.strokeStyle = this.baseColor;
-            renderCtx.lineWidth = Math.max(1.2, this.size * 0.32);
-            renderCtx.lineCap = 'round';
-            renderCtx.stroke();
+            ctx.quadraticCurveTo(x1, w1 - fh1, x2, w2 - fh2);
+            ctx.quadraticCurveTo(x3, w3 - fh3, x4, w4);
+            ctx.quadraticCurveTo(x3, w3 + fh3, x2, w2 + fh2);
+            ctx.quadraticCurveTo(x1, w1 + fh1, -this.size * 0.6, 0);
+            ctx.closePath();
+            ctx.fill();
 
-            // 4. Miotomos (linhas mioseptais em chevron '>' ao longo do eixo muscular)
-            if (this.size > 4.2) {
-                renderCtx.strokeStyle = this.myoColor;
-                renderCtx.lineWidth = Math.max(0.6, this.size * 0.10);
-                for (let i = 1; i < pts.length - 1; i++) {
-                    const px = pts[i].x;
-                    const py = pts[i].y;
-                    const armLen = this.size * 0.22;
-                    renderCtx.beginPath();
-                    renderCtx.moveTo(px - armLen * 0.7, py - armLen);
-                    renderCtx.lineTo(px, py);
-                    renderCtx.lineTo(px - armLen * 0.7, py + armLen);
-                    renderCtx.stroke();
-                }
-            }
+            // 2. Notocorda muscular central
+            ctx.strokeStyle = this.baseColor;
+            ctx.lineWidth = Math.max(1.1, this.size * 0.28);
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(x0, 0);
+            ctx.quadraticCurveTo(x1, w1, x2, w2);
+            ctx.quadraticCurveTo(x3, w3, x4, w4);
+            ctx.stroke();
         }
 
-        // Anatomia biologica do corpo de girino: contorno em gota/ovoide, espiral visceral, espiraculo e olhos
+        // Corpo de girino realista com anatomia elegante e olhos salientes
         drawTadpoleBody() {
-            // 1. Contorno biologico realista do corpo em vista dorsal (ovoide deprimido)
-            renderCtx.beginPath();
-            renderCtx.moveTo(this.size * 1.38, 0); // Focinho arredondado
-            renderCtx.quadraticCurveTo(this.size * 1.15, -this.size * 0.65, this.size * 0.45, -this.size * 0.88); // Bochechas / arco orbitario
-            renderCtx.quadraticCurveTo(-this.size * 0.10, -this.size * 0.95, -this.size * 0.55, -this.size * 0.68); // Flanco lateral
-            renderCtx.quadraticCurveTo(-this.size * 0.78, -this.size * 0.35, -this.size * 0.78, 0); // Insercao caudal
-            renderCtx.quadraticCurveTo(-this.size * 0.78, this.size * 0.35, -this.size * 0.55, this.size * 0.68);
-            renderCtx.quadraticCurveTo(-this.size * 0.10, this.size * 0.95, this.size * 0.45, this.size * 0.88);
-            renderCtx.quadraticCurveTo(this.size * 1.15, this.size * 0.65, this.size * 1.38, 0);
-            renderCtx.closePath();
-            renderCtx.fillStyle = this.baseColor;
-            renderCtx.fill();
+            // 1. Contorno em gota deprimida
+            ctx.fillStyle = this.baseColor;
+            ctx.beginPath();
+            ctx.moveTo(this.size * 1.35, 0);
+            ctx.quadraticCurveTo(this.size * 0.6, -this.size * 0.85, -this.size * 0.5, -this.size * 0.6);
+            ctx.quadraticCurveTo(-this.size * 0.75, 0, -this.size * 0.5, this.size * 0.6);
+            ctx.quadraticCurveTo(this.size * 0.6, this.size * 0.85, this.size * 1.35, 0);
+            ctx.closePath();
+            ctx.fill();
 
-            // 2. Transparencia visceral / Anatomia interna (tipica de descricoes taxonomicas)
-            renderCtx.fillStyle = this.coreColor;
-            renderCtx.beginPath();
-            renderCtx.ellipse(this.size * 0.30, 0, this.size * 0.42, this.size * 0.38, 0, 0, Math.PI * 2);
-            renderCtx.fill();
+            // 2. Transparencia visceral interna
+            ctx.fillStyle = this.coreColor;
+            ctx.beginPath();
+            ctx.ellipse(-this.size * 0.1, 0, this.size * 0.35, this.size * 0.3, 0, 0, Math.PI * 2);
+            ctx.fill();
 
-            // Espiral visceral intestinal (gut coil / dupla alca espiralada concentrica)
-            renderCtx.strokeStyle = this.viscColor;
-            renderCtx.lineWidth = Math.max(0.8, this.size * 0.15);
-            renderCtx.beginPath();
-            renderCtx.arc(-this.size * 0.18, 0, this.size * 0.44, 0.35, Math.PI * 1.65);
-            renderCtx.stroke();
-            renderCtx.beginPath();
-            renderCtx.arc(-this.size * 0.16, 0, this.size * 0.24, 0.75, Math.PI * 1.85);
-            renderCtx.stroke();
+            // 3. Olhos dorsolaterais expressivos
+            const eyeX = this.size * 0.45;
+            const eyeY = this.size * 0.52;
+            const eyeR = Math.max(1.0, this.size * 0.22);
 
-            // 3. Espiraculo sinistro (tubo espiracular no flanco esquerdo)
-            renderCtx.strokeStyle = this.spotColor;
-            renderCtx.lineWidth = Math.max(0.6, this.size * 0.10);
-            renderCtx.beginPath();
-            renderCtx.moveTo(-this.size * 0.08, -this.size * 0.88);
-            renderCtx.lineTo(-this.size * 0.22, -this.size * 0.96);
-            renderCtx.stroke();
+            ctx.fillStyle = this.irisColor;
+            ctx.beginPath();
+            ctx.arc(eyeX, -eyeY, eyeR, 0, Math.PI * 2);
+            ctx.arc(eyeX, eyeY, eyeR, 0, Math.PI * 2);
+            ctx.fill();
 
-            // 4. Narinas (pequenas fendas anterodorsais)
-            renderCtx.fillStyle = this.spotColor;
-            renderCtx.beginPath();
-            renderCtx.arc(this.size * 1.05, -this.size * 0.18, Math.max(0.5, this.size * 0.06), 0, Math.PI * 2);
-            renderCtx.arc(this.size * 1.05, this.size * 0.18, Math.max(0.5, this.size * 0.06), 0, Math.PI * 2);
-            renderCtx.fill();
-
-            // 5. Melanoforos dorsais sutis (manchas de pigmento dermico)
-            if (this.size > 4.2) {
-                renderCtx.fillStyle = this.spotColor;
-                renderCtx.beginPath();
-                renderCtx.arc(this.size * 0.65, -this.size * 0.25, Math.max(0.6, this.size * 0.08), 0, Math.PI * 2);
-                renderCtx.arc(this.size * 0.65, this.size * 0.25, Math.max(0.6, this.size * 0.08), 0, Math.PI * 2);
-                renderCtx.arc(-this.size * 0.45, -this.size * 0.22, Math.max(0.7, this.size * 0.09), 0, Math.PI * 2);
-                renderCtx.arc(-this.size * 0.45, this.size * 0.22, Math.max(0.7, this.size * 0.09), 0, Math.PI * 2);
-                renderCtx.fill();
-            }
-
-            // 6. Olhos dorsolaterais proeminentes salientes do contorno
-            this.drawEyes(this.size * 0.48, this.size * 0.52, this.size * 0.24);
+            ctx.fillStyle = this.pupilColor;
+            ctx.beginPath();
+            ctx.arc(eyeX, -eyeY, eyeR * 0.6, 0, Math.PI * 2);
+            ctx.arc(eyeX, eyeY, eyeR * 0.6, 0, Math.PI * 2);
+            ctx.fill();
         }
 
-        // Olhos anuros com iris metalica, pupila e reflexo corneal
-        drawEyes(eyeX, eyeY, eyeRadius) {
-            for (let side = -1; side <= 1; side += 2) {
-                const y = side * eyeY;
-                renderCtx.fillStyle = this.irisColor;
-                renderCtx.beginPath();
-                renderCtx.arc(eyeX, y, eyeRadius, 0, Math.PI * 2);
-                renderCtx.fill();
-
-                renderCtx.fillStyle = this.pupilColor;
-                renderCtx.beginPath();
-                renderCtx.arc(eyeX, y, eyeRadius * 0.60, 0, Math.PI * 2);
-                renderCtx.fill();
-
-                renderCtx.fillStyle = 'rgba(255, 255, 255, 0.70)';
-                renderCtx.beginPath();
-                renderCtx.arc(eyeX + eyeRadius * 0.22, y - side * eyeRadius * 0.22, eyeRadius * 0.24, 0, Math.PI * 2);
-                renderCtx.fill();
-            }
-        }
-
-        // Patas posteriores com 5 dedos e membrana natatoria (Gosner 37-39)
-        drawHindLegs(scale = 1.0, isAdult = false) {
+        // Patas posteriores com nado continuo (Gosner 37-39)
+        drawHindLegs(scale = 1.0) {
             const kick = Math.sin(this.wigglePhase) * (this.size * 0.22);
-            renderCtx.strokeStyle = this.baseColor;
-            renderCtx.lineWidth = Math.max(1.2, this.size * 0.24);
-            renderCtx.lineCap = 'round';
-            renderCtx.lineJoin = 'round';
+            ctx.strokeStyle = this.baseColor;
+            ctx.lineWidth = Math.max(1.1, this.size * 0.22);
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
 
+            ctx.beginPath();
             for (let side = -1; side <= 1; side += 2) {
-                const hipX = -this.size * 0.52;
-                const hipY = side * (this.size * 0.68);
+                const hipX = -this.size * 0.45;
+                const hipY = side * (this.size * 0.65);
+                const kneeX = -this.size * (1.1 * scale) + kick * 0.35;
+                const kneeY = side * (this.size * (1.35 * scale) + Math.abs(kick) * 0.2);
+                const footX = -this.size * (1.9 * scale) + kick * 0.9;
+                const footY = side * (this.size * (0.65 * scale));
 
-                // Coxa / Femur
-                const kneeX = -this.size * (1.10 * scale) + kick * 0.35;
-                const kneeY = side * (this.size * (1.38 * scale) + Math.abs(kick) * 0.20);
-
-                // Perna / Tibia-fibula
-                const ankleX = -this.size * (1.68 * scale) + kick * 0.75;
-                const ankleY = side * (this.size * (0.80 * scale));
-
-                // Tarso e Pe
-                const footX = -this.size * (2.15 * scale) + kick * 1.05;
-                const footY = side * (this.size * (0.60 * scale));
-
-                renderCtx.beginPath();
-                renderCtx.moveTo(hipX, hipY);
-                renderCtx.lineTo(kneeX, kneeY);
-                renderCtx.lineTo(ankleX, ankleY);
-                renderCtx.lineTo(footX, footY);
-                renderCtx.stroke();
-
-                // 5 Digitos posteriores com hierarquia anura real (IV > III > V > II > I)
-                const toeAngles = [-0.48, -0.24, 0.0, 0.26, 0.50];
-                const toeLengths = [
-                    this.size * 0.32 * scale,
-                    this.size * 0.44 * scale,
-                    this.size * 0.62 * scale,
-                    this.size * 0.75 * scale,
-                    this.size * 0.54 * scale
-                ];
-
-                const toePts = [];
-                for (let d = 0; d < 5; d++) {
-                    const ang = toeAngles[d];
-                    const tLen = toeLengths[d];
-                    const tx = footX - Math.cos(ang) * tLen;
-                    const ty = footY + side * Math.sin(ang) * tLen;
-                    toePts.push({ x: tx, y: ty });
-                }
-
-                // Membrana interdigital translucida
-                renderCtx.fillStyle = this.webColor;
-                renderCtx.beginPath();
-                renderCtx.moveTo(footX, footY);
-                for (let d = 0; d < 5; d++) {
-                    renderCtx.lineTo(toePts[d].x, toePts[d].y);
-                }
-                renderCtx.closePath();
-                renderCtx.fill();
-
-                // Ossos dos dedos e ventosas
-                renderCtx.strokeStyle = this.baseColor;
-                renderCtx.lineWidth = Math.max(0.7, this.size * 0.12);
-                for (let d = 0; d < 5; d++) {
-                    renderCtx.beginPath();
-                    renderCtx.moveTo(footX, footY);
-                    renderCtx.lineTo(toePts[d].x, toePts[d].y);
-                    renderCtx.stroke();
-
-                    if (isAdult) {
-                        renderCtx.fillStyle = this.baseColor;
-                        renderCtx.beginPath();
-                        renderCtx.arc(toePts[d].x, toePts[d].y, Math.max(1.1, this.size * 0.13), 0, Math.PI * 2);
-                        renderCtx.fill();
-                    }
-                }
-                renderCtx.lineWidth = Math.max(1.2, this.size * 0.24);
+                ctx.moveTo(hipX, hipY);
+                ctx.lineTo(kneeX, kneeY);
+                ctx.lineTo(footX, footY);
             }
+            ctx.stroke();
         }
 
-        // Patas anteriores com 4 dedos livres (Gosner 41+)
-        drawFrontArms(isAdult = false) {
-            renderCtx.strokeStyle = this.baseColor;
-            renderCtx.lineWidth = Math.max(1.0, this.size * 0.20);
-            renderCtx.lineCap = 'round';
-            renderCtx.lineJoin = 'round';
+        // Patas anteriores (Gosner 41+)
+        drawFrontArms() {
+            ctx.strokeStyle = this.baseColor;
+            ctx.lineWidth = Math.max(0.9, this.size * 0.18);
+            ctx.lineCap = 'round';
 
+            ctx.beginPath();
             for (let side = -1; side <= 1; side += 2) {
-                const shX = this.size * 0.28;
-                const shY = side * (this.size * 0.74);
+                const shX = this.size * 0.25;
+                const shY = side * (this.size * 0.7);
+                const elbX = this.size * 0.05;
+                const elbY = side * (this.size * 1.15);
+                const handX = this.size * 0.35;
+                const handY = side * (this.size * 1.35);
 
-                const elbowX = this.size * 0.08;
-                const elbowY = side * (this.size * 1.20);
-
-                const wristX = this.size * 0.38;
-                const wristY = side * (this.size * 1.45);
-
-                renderCtx.beginPath();
-                renderCtx.moveTo(shX, shY);
-                renderCtx.lineTo(elbowX, elbowY);
-                renderCtx.lineTo(wristX, wristY);
-                renderCtx.stroke();
-
-                // 4 Dedos na mao anterior (anatomia estrita de Anura)
-                const armAngles = [-0.40, -0.12, 0.15, 0.42];
-                const armLens = [this.size * 0.28, this.size * 0.35, this.size * 0.36, this.size * 0.26];
-                renderCtx.lineWidth = Math.max(0.7, this.size * 0.12);
-
-                for (let d = 0; d < 4; d++) {
-                    const fx = wristX + Math.sin(armAngles[d]) * armLens[d];
-                    const fy = wristY + side * Math.cos(armAngles[d]) * armLens[d];
-
-                    renderCtx.beginPath();
-                    renderCtx.moveTo(wristX, wristY);
-                    renderCtx.lineTo(fx, fy);
-                    renderCtx.stroke();
-
-                    if (isAdult) {
-                        renderCtx.fillStyle = this.baseColor;
-                        renderCtx.beginPath();
-                        renderCtx.arc(fx, fy, Math.max(1.0, this.size * 0.12), 0, Math.PI * 2);
-                        renderCtx.fill();
-                    }
-                }
-                renderCtx.lineWidth = Math.max(1.0, this.size * 0.20);
+                ctx.moveTo(shX, shY);
+                ctx.lineTo(elbX, elbY);
+                ctx.lineTo(handX, handY);
             }
+            ctx.stroke();
         }
 
         // Estagio 0: Girino classico apode (Gosner 25)
         drawClassicTadpole() {
-            this.drawTail(this.tailLength, 6);
+            this.drawTail(this.tailLength, 5);
             this.drawTadpoleBody();
         }
 
-        // Estagio 1: Girino com patas posteriores em desenvolvimento (Gosner 37-39)
+        // Estagio 1: Girino com patas posteriores (Gosner 37-39)
         drawTwoLeggedTadpole() {
-            this.drawTail(this.tailLength, 6);
-            this.drawHindLegs(1.0, false);
+            this.drawTail(this.tailLength, 5);
+            this.drawHindLegs(1.0);
             this.drawTadpoleBody();
         }
 
-        // Estagio 2: Imago metamorfico (4 patas e cauda regredindo) (Gosner 42-44)
+        // Estagio 2: Imago metamorfico (Gosner 42-44)
         drawImago() {
-            // Cauda curta em reabsorcao ativa (apoptose tecidual)
-            this.drawTail(this.tailLength, 5, 0.50);
-            this.drawFrontArms(false);
-            this.drawHindLegs(1.15, false);
-
-            // Corpo anuro intermediario
-            renderCtx.beginPath();
-            renderCtx.moveTo(this.size * 1.40, 0);
-            renderCtx.quadraticCurveTo(this.size * 1.05, -this.size * 0.75, 0, -this.size * 0.88);
-            renderCtx.quadraticCurveTo(-this.size * 0.60, -this.size * 0.60, -this.size * 0.82, 0);
-            renderCtx.quadraticCurveTo(-this.size * 0.60, this.size * 0.60, 0, this.size * 0.88);
-            renderCtx.quadraticCurveTo(this.size * 1.05, this.size * 0.75, this.size * 1.40, 0);
-            renderCtx.closePath();
-            renderCtx.fillStyle = this.baseColor;
-            renderCtx.fill();
-
-            // Espiral visceral ainda visivel em regressao
-            renderCtx.strokeStyle = this.viscColor;
-            renderCtx.lineWidth = Math.max(0.7, this.size * 0.12);
-            renderCtx.beginPath();
-            renderCtx.arc(-this.size * 0.12, 0, this.size * 0.28, 0.6, Math.PI * 1.6);
-            renderCtx.stroke();
-
-            // Olhos mais protuberantes
-            this.drawEyes(this.size * 0.44, this.size * 0.54, this.size * 0.25);
+            this.drawTail(this.tailLength, 4, 0.5);
+            this.drawFrontArms();
+            this.drawHindLegs(1.15);
+            this.drawTadpoleBody();
         }
 
-        // Estagio 3: Jovem pererequinha adulta (Gosner 46 - sem cauda, ventosas e pernada anura)
+        // Estagio 3: Jovem perereca adulta Hylidae com pernada sincronizada (Gosner 46)
         drawAdultFrog() {
             const kickCycle = Math.sin(this.kickPhase);
             const kickExt = kickCycle > 0.20 ? (kickCycle - 0.20) * 1.45 : 0;
 
-            // 1. Membros anteriores com ventosas
-            this.drawFrontArms(true);
+            // 1. Membros anteriores
+            this.drawFrontArms();
 
-            // 2. Membros posteriores longos e ageis em Z-fold
-            renderCtx.strokeStyle = this.baseColor;
-            renderCtx.lineWidth = Math.max(1.3, this.size * 0.26);
-            renderCtx.lineCap = 'round';
-            renderCtx.lineJoin = 'round';
+            // 2. Membros posteriores longos em Z-fold
+            ctx.strokeStyle = this.baseColor;
+            ctx.lineWidth = Math.max(1.2, this.size * 0.25);
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
 
+            ctx.beginPath();
             for (let side = -1; side <= 1; side += 2) {
-                const hipX = -this.size * 0.46;
-                const hipY = side * (this.size * 0.58);
-
+                const hipX = -this.size * 0.45;
+                const hipY = side * (this.size * 0.55);
                 const kneeX = -this.size * (0.95 + kickExt * 0.65);
-                const kneeY = side * (this.size * (1.52 - kickExt * 0.48));
-
-                const ankleX = -this.size * (1.72 + kickExt * 1.30);
-                const ankleY = side * (this.size * (0.80 - kickExt * 0.42));
-
-                const footX = -this.size * (2.35 + kickExt * 1.65);
+                const kneeY = side * (this.size * (1.5 - kickExt * 0.45));
+                const ankleX = -this.size * (1.7 + kickExt * 1.25);
+                const ankleY = side * (this.size * (0.8 - kickExt * 0.4));
+                const footX = -this.size * (2.3 + kickExt * 1.6);
                 const footY = side * (this.size * (0.55 - kickExt * 0.35));
 
-                renderCtx.beginPath();
-                renderCtx.moveTo(hipX, hipY);
-                renderCtx.lineTo(kneeX, kneeY);
-                renderCtx.lineTo(ankleX, ankleY);
-                renderCtx.lineTo(footX, footY);
-                renderCtx.stroke();
-
-                // 5 Dedos longos com membrana natatoria e ventosas de Hylidae
-                const toeAngles = [-0.50, -0.25, 0.0, 0.25, 0.50];
-                const toeLens = [
-                    this.size * 0.35,
-                    this.size * 0.48,
-                    this.size * 0.68,
-                    this.size * 0.82,
-                    this.size * 0.58
-                ];
-                const toePts = [];
-                for (let d = 0; d < 5; d++) {
-                    const ang = toeAngles[d];
-                    const tLen = toeLens[d];
-                    const tipX = footX - Math.cos(ang) * tLen;
-                    const tipY = footY + side * Math.sin(ang) * tLen;
-                    toePts.push({ x: tipX, y: tipY });
-                }
-
-                // Membrana interdigital translucida
-                renderCtx.fillStyle = this.webColor;
-                renderCtx.beginPath();
-                renderCtx.moveTo(footX, footY);
-                for (let d = 0; d < 5; d++) {
-                    renderCtx.lineTo(toePts[d].x, toePts[d].y);
-                }
-                renderCtx.closePath();
-                renderCtx.fill();
-
-                // Dedos e discos adesivos
-                renderCtx.strokeStyle = this.baseColor;
-                renderCtx.lineWidth = Math.max(0.7, this.size * 0.13);
-                for (let d = 0; d < 5; d++) {
-                    renderCtx.beginPath();
-                    renderCtx.moveTo(footX, footY);
-                    renderCtx.lineTo(toePts[d].x, toePts[d].y);
-                    renderCtx.stroke();
-
-                    renderCtx.fillStyle = this.baseColor;
-                    renderCtx.beginPath();
-                    renderCtx.arc(toePts[d].x, toePts[d].y, Math.max(1.1, this.size * 0.13), 0, Math.PI * 2);
-                    renderCtx.fill();
-                }
-                renderCtx.lineWidth = Math.max(1.3, this.size * 0.26);
+                ctx.moveTo(hipX, hipY);
+                ctx.lineTo(kneeX, kneeY);
+                ctx.lineTo(ankleX, ankleY);
+                ctx.lineTo(footX, footY);
             }
+            ctx.stroke();
 
-            // 3. Tronco esguio de Hylidae com crista sacral e cintura nitida
-            renderCtx.beginPath();
-            renderCtx.moveTo(this.size * 1.45, 0); // Focinho triangular proeminente
-            renderCtx.quadraticCurveTo(this.size * 0.95, -this.size * 0.88, -this.size * 0.15, -this.size * 0.82);
-            renderCtx.quadraticCurveTo(-this.size * 0.50, -this.size * 0.52, -this.size * 0.90, 0);
-            renderCtx.quadraticCurveTo(-this.size * 0.50, this.size * 0.52, -this.size * 0.15, this.size * 0.82);
-            renderCtx.quadraticCurveTo(this.size * 0.95, this.size * 0.88, this.size * 1.45, 0);
-            renderCtx.closePath();
-            renderCtx.fillStyle = this.baseColor;
-            renderCtx.fill();
+            // 3. Tronco esguio de Hylidae
+            ctx.fillStyle = this.baseColor;
+            ctx.beginPath();
+            ctx.moveTo(this.size * 1.45, 0);
+            ctx.quadraticCurveTo(this.size * 0.95, -this.size * 0.85, -this.size * 0.15, -this.size * 0.8);
+            ctx.quadraticCurveTo(-this.size * 0.5, -this.size * 0.5, -this.size * 0.88, 0);
+            ctx.quadraticCurveTo(-this.size * 0.5, this.size * 0.5, -this.size * 0.15, this.size * 0.8);
+            ctx.quadraticCurveTo(this.size * 0.95, this.size * 0.85, this.size * 1.45, 0);
+            ctx.closePath();
+            ctx.fill();
 
-            // 4. Mancha criptica dorsal sutil
-            if (this.size > 4.5) {
-                renderCtx.fillStyle = this.spotColor;
-                renderCtx.beginPath();
-                renderCtx.ellipse(this.size * 0.20, 0, this.size * 0.55, this.size * 0.28, 0, 0, Math.PI * 2);
-                renderCtx.fill();
-            }
+            // 4. Olhos grandes e protuberantes laterais
+            const eyeX = this.size * 0.45;
+            const eyeY = this.size * 0.58;
+            const eyeR = Math.max(1.1, this.size * 0.26);
 
-            // 5. Olhos grandes e protuberantes laterais de perereca
-            this.drawEyes(this.size * 0.45, this.size * 0.58, this.size * 0.28);
-        }
-    }
-        // =========================================================================
-    // GPU SPRITE ATLAS: 1.200 Organismos com ZERO LAG (Hardware Texture Blitting)
-    // Pre-rasteriza os 192 quadros anatômicos em ~10ms na inicialização.
-    // Durante a animação, o desenho é feito via GPU sem sobrecarregar a CPU.
-    // =========================================================================
-    const CELL_SIZE = 80;
-    const FRAMES_PER_CYCLE = 12;
-    const atlasCanvas = document.createElement('canvas');
-    atlasCanvas.width = FRAMES_PER_CYCLE * CELL_SIZE; // 960px
-    atlasCanvas.height = 16 * CELL_SIZE;              // 1280px
-    const aCtx = atlasCanvas.getContext('2d');
+            ctx.fillStyle = this.irisColor;
+            ctx.beginPath();
+            ctx.arc(eyeX, -eyeY, eyeR, 0, Math.PI * 2);
+            ctx.arc(eyeX, eyeY, eyeR, 0, Math.PI * 2);
+            ctx.fill();
 
-    const atlasHelper = new Organism(0, 1);
-    atlasHelper.size = 6.0;
-
-    for (let stage = 0; stage < 4; stage++) {
-        for (let isDeepIdx = 0; isDeepIdx < 2; isDeepIdx++) {
-            for (let isGoldIdx = 0; isGoldIdx < 2; isGoldIdx++) {
-                const isDeep = isDeepIdx === 1;
-                const isGold = isGoldIdx === 1;
-                const row = (stage * 4) + (isDeep ? 2 : 0) + (isGold ? 1 : 0);
-
-                atlasHelper.stage = stage;
-                atlasHelper.isDeep = isDeep;
-                atlasHelper.isGold = isGold;
-                atlasHelper.alpha = isDeep ? 0.24 : 0.52;
-                atlasHelper.tailLength = stage === 2 ? atlasHelper.size * 1.6 : atlasHelper.size * 3.4;
-                atlasHelper.setupColors();
-
-                for (let f = 0; f < FRAMES_PER_CYCLE; f++) {
-                    const phase = (f / FRAMES_PER_CYCLE) * Math.PI * 2;
-                    atlasHelper.wigglePhase = phase;
-                    atlasHelper.kickPhase = phase;
-
-                    const cx = f * CELL_SIZE + CELL_SIZE / 2;
-                    const cy = row * CELL_SIZE + CELL_SIZE / 2;
-
-                    aCtx.save();
-                    aCtx.translate(cx, cy);
-                    atlasHelper.drawTo(aCtx);
-                    aCtx.restore();
-                }
-            }
+            ctx.fillStyle = this.pupilColor;
+            ctx.beginPath();
+            ctx.arc(eyeX, -eyeY, eyeR * 0.6, 0, Math.PI * 2);
+            ctx.arc(eyeX, eyeY, eyeR * 0.6, 0, Math.PI * 2);
+            ctx.fill();
         }
     }
 
@@ -992,9 +700,9 @@ function initBioCanvas() {
         let deltaMs = currentTime - lastTime;
         lastTime = currentTime;
 
-        // Normalizacao delta-time: dt = 1.0 a 60 FPS, dt = 0.5 a 120 FPS
-        // Previne saltos bruscos em alternancia de aba ou congelamento
-        if (deltaMs > 60 || deltaMs < 1) deltaMs = 16.667;
+        // Normalizacao delta-time ultra-suave sem micro-saltos
+        if (deltaMs > 50) deltaMs = 16.667;
+        else if (deltaMs < 4) deltaMs = 4;
         const dt = deltaMs / 16.667;
 
         if (!isPageVisible) {
@@ -1006,23 +714,25 @@ function initBioCanvas() {
         ctx.clearRect(0, 0, width, height);
 
         // Ondas de choque da lagoa calibradas por delta-time
-        for (let i = shockwaves.length - 1; i >= 0; i--) {
-            const sw = shockwaves[i];
-            sw.radius += sw.speed * dt;
-            sw.alpha *= Math.pow(0.94, dt);
+        if (shockwaves.length > 0) {
+            for (let i = shockwaves.length - 1; i >= 0; i--) {
+                const sw = shockwaves[i];
+                sw.radius += sw.speed * dt;
+                sw.alpha *= Math.pow(0.94, dt);
 
-            ctx.beginPath();
-            ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
-            ctx.strokeStyle = 'rgba(78, 204, 163, ' + (sw.alpha * 0.65) + ')';
-            ctx.lineWidth = 1.5;
-            ctx.stroke();
+                ctx.beginPath();
+                ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
+                ctx.strokeStyle = 'rgba(78, 204, 163, ' + (sw.alpha * 0.65) + ')';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
 
-            if (sw.radius >= sw.maxRadius || sw.alpha <= 0.02) {
-                shockwaves.splice(i, 1);
+                if (sw.radius >= sw.maxRadius || sw.alpha <= 0.02) {
+                    shockwaves.splice(i, 1);
+                }
             }
         }
 
-        // Renderizacao de todos os organismos no ciclo de metamorfose com fisica normalizada
+        // Renderizacao continua procedural com 100% de fluidez organica a 60/120 FPS
         for (let i = 0; i < organisms.length; i++) {
             const o = organisms[i];
             o.update(dt);
@@ -1034,7 +744,6 @@ function initBioCanvas() {
     }
     animate();
 }
-
 /* ==========================================================================
    3. SCIENTIFIC STATION WELCOME SEQUENCE (Ritmo Natural de Leitura Humana)
    ========================================================================== */
