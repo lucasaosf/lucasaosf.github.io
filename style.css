@@ -4542,23 +4542,39 @@ section.fieldwork-section {
 }
 
 .btn-click-hint {
-    background: rgba(56, 229, 77, 0.25);
-    border: 1px solid var(--bio-green);
-    color: var(--bio-green);
-    padding: 0.15rem 0.55rem;
-    border-radius: 4px;
-    font-size: 0.72rem;
-    letter-spacing: 0.5px;
-    margin-left: 0.4rem;
+    background: #00ff88;
+    color: #07140B;
+    font-weight: 800;
+    padding: 0.22rem 0.65rem;
+    border-radius: 20px;
+    font-size: 0.74rem;
+    letter-spacing: 0.6px;
+    margin-left: 0.5rem;
     display: inline-flex;
     align-items: center;
-    gap: 0.3rem;
+    gap: 0.35rem;
+    box-shadow: 0 0 14px rgba(0, 255, 136, 0.75);
+    animation: hintPulse 1.4s infinite alternate ease-in-out;
+}
+
+@keyframes hintPulse {
+    from { transform: scale(0.96); box-shadow: 0 0 8px rgba(0, 255, 136, 0.5); }
+    to { transform: scale(1.06); box-shadow: 0 0 20px rgba(0, 255, 136, 0.95); }
 }
 
 /* Container & Locked Overlay Cue */
 .projects-container-relative {
     position: relative;
     width: 100%;
+}
+
+.locked-content {
+    cursor: pointer;
+    user-select: none;
+}
+
+.locked-content .project-card {
+    pointer-events: none;
 }
 
 .locked-overlay-cue {

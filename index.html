@@ -29,7 +29,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
         <!-- Leaflet Map CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous" referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="style.css?v=13.9">
+    <link rel="stylesheet" href="style.css?v=14.0">
     <noscript>
         <style>
             .fade-in { opacity: 1 !important; transform: none !important; }
@@ -609,27 +609,84 @@
                         </div>
                     </div>
 
-                    <!-- Projeto 7: Robson Local AI Assistant (PoC / Teste) -->
+                    <!-- Projeto 7: EcoTanque - Roteirização Inteligente & Flex Fuel -->
                     <div class="project-card" data-category="software">
                         <div class="project-img-wrapper">
-                            <img src="assets/robson-avatar.jpg?v=1" alt="Robson AI Assistant Avatar" onerror="this.src='assets/project-robson.jpg'">
+                            <img src="assets/project-ecotanque.svg" alt="EcoTanque Preview">
                             <div class="project-overlay">
-                                <span class="btn-badge"><i class="fa-solid fa-flask"></i> PoC Experimental</span>
+                                <a href="https://github.com/lucasaosf/EcoTanque" class="btn-view" target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-brands fa-github"></i> Ver Código &amp; APK
+                                </a>
                             </div>
                         </div>
                         <div class="project-info">
                             <div class="card-meta">
-                                <span class="badge-type"><i class="fa-solid fa-robot"></i> IA Local &amp; Automação</span>
-                                <span class="badge-status experiment">PoC / Teste</span>
+                                <span class="badge-type"><i class="fa-solid fa-mobile-screen"></i> Android &amp; Web App</span>
+                                <span class="badge-status production">Lançamento / APK</span>
                             </div>
-                            <h3>Robson: IA Local &amp; Assistente (PoC)</h3>
-                            <p data-i18n="desc_robson">Prova de conceito (PoC) experimental de assistente virtual autônomo local em Python com LLMs via Ollama (aceleração por GPU), automação de sistema operacional e bot com síntese neural de voz em tempo real no Discord.</p>
+                            <h3>EcoTanque: Roteirização Inteligente &amp; Flex Fuel</h3>
+                            <p data-i18n="desc_ecotanque">Aplicativo multiplataforma para otimização de rotas e abastecimento inteligente. Integra roteirização viária em tempo real via OSRM, telemetria GPS, motor de cálculo termodinâmico para combustível flex e leitor de notas fiscais NFC-e (SEFAZ).</p>
                             <div class="project-tags">
-                                <span>Python</span>
-                                <span>Ollama LLM</span>
-                                <span>Discord Bot</span>
-                                <span>Edge-TTS Neural</span>
-                                <span>Automação OS</span>
+                                <span>Android APK</span>
+                                <span>OSRM Routing</span>
+                                <span>FastAPI</span>
+                                <span>PostGIS</span>
+                                <span>GPS Live</span>
+                                <span>NFC-e SEFAZ</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projeto 8: VeriFile AI - Auditoria Forense Digital & Multi-IA -->
+                    <div class="project-card" data-category="software">
+                        <div class="project-img-wrapper">
+                            <img src="assets/project-verifile.svg" alt="VeriFile AI Preview">
+                            <div class="project-overlay">
+                                <a href="https://github.com/lucasaosf/IDENTIFICADOR-DE-IA" class="btn-view" target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-brands fa-github"></i> Ver no GitHub
+                                </a>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <div class="card-meta">
+                                <span class="badge-type"><i class="fa-solid fa-shield-halved"></i> Desktop &amp; Perícia Digital</span>
+                                <span class="badge-status production">Produção</span>
+                            </div>
+                            <h3>VeriFile AI: Auditoria Forense Digital &amp; Multi-IA</h3>
+                            <p data-i18n="desc_verifile">Suíte desktop forense para verificação de autenticidade documental e detecção de artefatos gerados por IA. Combina análise profunda de magic bytes, metadados EXIF/C2PA, OCR Tesseract local, ELA e consenso multi-provedor com cofre criptografado DPAPI.</p>
+                            <div class="project-tags">
+                                <span>Python Desktop</span>
+                                <span>ONNX Runtime</span>
+                                <span>OCR Local</span>
+                                <span>Forense ELA</span>
+                                <span>Criptografia DPAPI</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projeto 9: Pipeline R - Herpetofauna de Ubatuba -->
+                    <div class="project-card" data-category="scripts">
+                        <div class="project-img-wrapper">
+                            <img src="assets/project-ubatuba.jpg" alt="Herpetofauna de Ubatuba Pipeline Preview">
+                            <div class="project-overlay">
+                                <a href="https://github.com/lucasaosf/herpetofauna-de-ubatuba" class="btn-view" target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-brands fa-github"></i> Ver Pipeline R
+                                </a>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <div class="card-meta">
+                                <span class="badge-type"><i class="fa-solid fa-code"></i> Pipeline R &amp; Ecologia</span>
+                                <span class="badge-status open-source">Repositório Aberto</span>
+                            </div>
+                            <h3>Pipeline R: Herpetofauna de Ubatuba &amp; Gradiente Altitudinal</h3>
+                            <p data-i18n="desc_ubatuba_pipeline">Pipeline estatístico reproduzível em R para mineração e curadoria de dados de biodiversidade (GBIF, iNaturalist, speciesLink). Executa curadoria espacial em 4 tiers, extração topográfica SRTM, interpolação assintótica de Hill (iNEXT) e fenologia polar circular.</p>
+                            <div class="project-tags">
+                                <span>R / Tidyverse</span>
+                                <span>iNEXT / Hill Numbers</span>
+                                <span>GIS / elevatr</span>
+                                <span>Ciência Cidadã</span>
+                                <span>Ciência Aberta</span>
                             </div>
                         </div>
                     </div>
@@ -656,6 +713,31 @@
             <p class="section-intro" data-i18n="intro_pubs">Artigos completos em periódicos científicos internacionais e nacionais, com foco em sistemática filogenética, anfíbios anuros, répteis, história natural e redescobertas taxonômicas.</p>
 
             <div class="papers-grid">
+                <!-- Manuscrito Ubatuba: Em Preparação (Artigo + R Pipeline Aberto) -->
+                <div class="paper-card highlight-paper">
+                    <div class="paper-badge-strip">
+                        <span class="paper-journal">Preprint / Em Preparação · 2026</span>
+                        <span class="paper-status discovery"><i class="fa-solid fa-code-merge"></i> Artigo + Pipeline R</span>
+                    </div>
+                    <h4>
+                        <a href="https://github.com/lucasaosf/herpetofauna-de-ubatuba" target="_blank" rel="noopener noreferrer" class="paper-title-link" title="Clique para ver o repositório aberto com dados e código R">
+                            Herpetofauna of Ubatuba, Southeastern Brazil: Integrating Long-term Field Surveys and Citizen-Science Platforms across an Atlantic Forest Elevational Gradient
+                            <i class="fa-solid fa-arrow-up-right-from-square paper-title-icon"></i>
+                        </a>
+                    </h4>
+                    <p class="paper-authors"><strong>Aosf, L.</strong> et al.</p>
+                    <p class="paper-abstract" data-i18n="abstract_ubatuba">Inventário sintético da herpetofauna de Ubatuba integrando dados históricos de campo e plataformas de ciência cidadã com curadoria espacial em 4 níveis, estratificação altitudinal via DEM SRTM, fenologia circular e estimadores assintóticos de riqueza (Hill q=0, 1, 2 via iNEXT).</p>
+                    <div class="paper-footer">
+                        <div class="paper-meta-left">
+                            <span class="paper-tag-meta">Manuscrito &amp; Repositório de Dados Abertos</span>
+                        </div>
+                        <div class="paper-actions">
+                            <a href="https://github.com/lucasaosf/herpetofauna-de-ubatuba" target="_blank" rel="noopener noreferrer" class="paper-action-btn btn-pdf" title="Acessar repositório com dados e código R no GitHub">
+                                <i class="fa-brands fa-github"></i> Código &amp; Dados R
+                            </a>
+                        </div>
+                    </div>
+                </div>
                 <!-- Paper 1: Redescoberta Bothrops bilineatus -->
                 <div class="paper-card highlight-paper">
                     <div class="paper-badge-strip">
@@ -1728,7 +1810,7 @@
         <!-- Leaflet Map JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="brazil-states.js?v=12.1"></script>
-    <script src="script.js?v=13.9"></script>
+    <script src="script.js?v=14.0"></script>
 </body>
 
 </html>

@@ -1075,6 +1075,13 @@ function initBioScanner() {
         lockedCue.addEventListener('click', triggerUnlock);
     }
 
+    // Auto-unlock if user clicks anywhere on the blurred projects grid
+    projectsContent.addEventListener('click', () => {
+        if (projectsContent.classList.contains('locked-content') && !btnHack.disabled) {
+            btnHack.click();
+        }
+    });
+
     // Auto-unlock if user clicks on filter buttons while locked
     const filterBtns = document.querySelectorAll('.filter-btn');
     filterBtns.forEach(btn => {
@@ -1297,9 +1304,12 @@ drone_showcase_badge: "DJI Mini &bull; Pro &bull; C&acirc;mera Termal",
         desc_consultoria: "Framework de scripts e automação para ingestão e conversão de dados brutos coletados em campo para matrizes consolidadas. Agiliza a produção de diagnósticos para EIA/RIMA, gerando curvas de acumulação de espécies, índices ecológicos e tabelas taxonômicas.",
         desc_imbio: "Script de análise temporal de dados ecológicos (2019-2024) comprovando que o reflorestamento reduziu a temperatura de superfície e elevou a riqueza da avifauna de 42 para 131 espécies no Parque das Nascentes (Guaratinguetá/SP), apresentado na 30ª Conferência do Clima da ONU.",
         desc_xprize: "Pesquisador colaborador com a equipe brasileira na competição global XPRIZE Rainforest (Projeto 104437). Responsável pela instalação e calibração de gravadores autônomos para captação contínua e análise bioacústica de vocalizações em floresta tropical.",
-        desc_robson: "Prova de conceito (PoC) experimental de assistente virtual autônomo local em Python com LLMs via Ollama (aceleração por GPU), automação de sistema operacional e bot com síntese neural de voz em tempo real no Discord.",
+        desc_ecotanque: "Aplicativo multiplataforma para otimização de rotas e abastecimento inteligente. Integra roteirização viária em tempo real via OSRM, telemetria GPS, motor de cálculo termodinâmico para combustível flex e leitor de notas fiscais NFC-e (SEFAZ).",
+        desc_verifile: "Suíte desktop forense para verificação de autenticidade documental e detecção de artefatos gerados por IA. Combina análise profunda de magic bytes, metadados EXIF/C2PA, OCR Tesseract local, ELA e consenso multi-provedor com cofre criptografado DPAPI.",
+        desc_ubatuba_pipeline: "Pipeline estatístico reproduzível em R para mineração e curadoria de dados de biodiversidade (GBIF, iNaturalist, speciesLink). Executa curadoria espacial em 4 tiers, extração topográfica SRTM, interpolação assintótica de Hill (iNEXT) e fenologia polar circular.",
         header_publications: "Produção Bibliográfica & Contribuições Taxonômicas",
         intro_pubs: "Artigos completos em periódicos científicos internacionais e nacionais, com foco em sistemática, anfíbios anuros, répteis, história natural e redescobertas.",
+        abstract_ubatuba: "Inventário sintético da herpetofauna de Ubatuba integrando dados históricos de campo e plataformas de ciência cidadã com curadoria espacial em 4 níveis, estratificação altitudinal via DEM SRTM, fenologia circular e estimadores assintóticos de riqueza (Hill q=0, 1, 2 via iNEXT).",
         abstract_bothrops: "Registro e confirmação morfológica/taxonômica da víbora-verde após 30 anos sem ocorrências documentadas no Espírito Santo, preenchendo lacunas críticas de biogeografia e conservação da Mata Atlântica.",
         abstract_moreirae: "Expansão e atualização dos limites de distribuição geográfica do sapinho-da-serra (espécie endêmica de altitude de anfíbio anuro), aliando curadoria taxonômica a dados massivos de ciência cidadã validados.",
         abstract_feigning: "Primeiros relatos detalhados de tanatose (simulação de morte) em serpentes do clado Bothrops atrox, discutindo implicações etológicas e caracteres comportamentais em viperídeos neotropicais.",
@@ -1433,9 +1443,12 @@ drone_showcase_badge: "DJI Mini &bull; Pro &bull; Thermal Sensors",
         desc_consultoria: "Automation framework for transforming raw field survey sheets into clean analytical matrices, generating species accumulation curves, ecological diversity indices, and taxonomic tables.",
         desc_imbio: "Temporal ecological data analysis (2019-2024) demonstrating that reforestation reduced surface temperature while increasing bird species richness from 42 to 131 at Parque das Nascentes, presented at UN COP30.",
         desc_xprize: "Collaborating researcher with the Brazilian Team in the global XPRIZE Rainforest competition (Project 104437). Responsible for installing and calibrating autonomous acoustic recorders for continuous rainforest soundscape monitoring.",
-        desc_robson: "Experimental Proof of Concept (PoC) for an autonomous local AI desktop assistant in Python with Ollama LLMs (GPU acceleration), Windows automation, and Discord real-time neural voice bot.",
+        desc_ecotanque: "Cross-platform mobile & web app for smart route optimization and flex-fuel efficiency. Integrates real-time OSRM road routing, live GPS tracking, thermodynamic flex-fuel engine, and NFC-e fiscal invoice scanning (SEFAZ).",
+        desc_verifile: "Forensic desktop suite for document authenticity auditing and AI-generated artifact detection. Combines deep magic byte analysis, EXIF/C2PA metadata, local Tesseract OCR, ELA, and multi-provider AI consensus with DPAPI encrypted vault.",
+        desc_ubatuba_pipeline: "Reproducible statistical R pipeline for biodiversity data mining and curation (GBIF, iNaturalist, speciesLink). Performs 4-tier spatial curation, SRTM topographical extraction, asymptotic Hill interpolation (iNEXT), and polar circular phenology.",
         header_publications: "Scientific Publications & Taxonomic Contributions",
         intro_pubs: "Full peer-reviewed papers in international and national scientific journals focusing on systematics, anurans, herpetology, natural history, and rediscoveries.",
+        abstract_ubatuba: "Synthetic herpetofaunal checklist of Ubatuba integrating historical field surveys and citizen-science platforms with 4-tier spatial curation, SRTM DEM elevational stratification, circular phenology, and asymptotic richness estimators (Hill q=0, 1, 2 via iNEXT).",
         abstract_bothrops: "Taxonomic and morphological confirmation of the green jararaca after 30 years without documented occurrences in Espírito Santo, filling crucial biogeographical and conservation gaps.",
         abstract_moreirae: "Expansion and revision of the geographical distribution of the high-altitude redbelly toad (anuran amphibian) using curated and validated mass citizen science datasets.",
         abstract_feigning: "First detailed reports of death feigning (thanatosis) in pitvipers of the Bothrops atrox clade, addressing ethological and behavioral characters in Neotropical vipers.",
