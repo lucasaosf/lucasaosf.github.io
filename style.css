@@ -1118,8 +1118,14 @@ h2 {
     object-position: center 25%;
 }
 
-.project-card img[src*="robson"] {
-    object-position: center 32%;
+.project-card img[src*="project-ecotanque"] {
+    object-fit: contain;
+    background: radial-gradient(circle at center, #16222f 0%, #0f1720 100%);
+    padding: 0.65rem;
+}
+
+.project-card img[src*="project-ubatuba"] {
+    object-position: center 45%;
 }
 
 .project-card:hover .project-img-wrapper img {
