@@ -507,8 +507,9 @@ function initBioCanvas() {
             const fh3 = this.size * 0.65 * finScale;
 
             ctx.quadraticCurveTo(x1, w1 - fh1, x2, w2 - fh2);
-            ctx.quadraticCurveTo(x3, w3 - fh3, x4, w4);
-            ctx.quadraticCurveTo(x3, w3 + fh3, x2, w2 + fh2);
+            ctx.quadraticCurveTo(x3, w3 - fh3 * 0.9, x4, w4 - fh3 * 0.26);
+            ctx.quadraticCurveTo(x4 - this.size * 0.45, w4, x4, w4 + fh3 * 0.26);
+            ctx.quadraticCurveTo(x3, w3 + fh3 * 0.9, x2, w2 + fh2);
             ctx.quadraticCurveTo(x1, w1 + fh1, -this.size * 0.6, 0);
             ctx.closePath();
             ctx.fill();
@@ -524,28 +525,30 @@ function initBioCanvas() {
             ctx.stroke();
         }
 
-        // Corpo de girino realista com anatomia elegante e olhos salientes
+        // Corpo de girino realista com anatomia arredondada (ovóide) e olhos salientes
         drawTadpoleBody() {
-            // 1. Contorno em gota deprimida
+            const s = this.size;
+            // 1. Contorno ovóide bem arredondado (focinho globoso típico de girino)
             ctx.fillStyle = this.baseColor;
             ctx.beginPath();
-            ctx.moveTo(this.size * 1.35, 0);
-            ctx.quadraticCurveTo(this.size * 0.6, -this.size * 0.85, -this.size * 0.5, -this.size * 0.6);
-            ctx.quadraticCurveTo(-this.size * 0.75, 0, -this.size * 0.5, this.size * 0.6);
-            ctx.quadraticCurveTo(this.size * 0.6, this.size * 0.85, this.size * 1.35, 0);
+            ctx.moveTo(s * 1.05, 0);
+            ctx.bezierCurveTo(s * 1.05, -s * 0.64, s * 0.45, -s * 0.90, -s * 0.15, -s * 0.78);
+            ctx.bezierCurveTo(-s * 0.65, -s * 0.66, -s * 0.85, -s * 0.30, -s * 0.85, 0);
+            ctx.bezierCurveTo(-s * 0.85, s * 0.30, -s * 0.65, s * 0.66, -s * 0.15, s * 0.78);
+            ctx.bezierCurveTo(s * 0.45, s * 0.90, s * 1.05, s * 0.64, s * 1.05, 0);
             ctx.closePath();
             ctx.fill();
 
-            // 2. Transparencia visceral interna
+            // 2. Transparencia visceral interna arredondada
             ctx.fillStyle = this.coreColor;
             ctx.beginPath();
-            ctx.ellipse(-this.size * 0.1, 0, this.size * 0.35, this.size * 0.3, 0, 0, Math.PI * 2);
+            ctx.ellipse(-s * 0.12, 0, s * 0.38, s * 0.34, 0, 0, Math.PI * 2);
             ctx.fill();
 
             // 3. Olhos dorsolaterais expressivos
-            const eyeX = this.size * 0.45;
-            const eyeY = this.size * 0.52;
-            const eyeR = Math.max(1.0, this.size * 0.22);
+            const eyeX = s * 0.42;
+            const eyeY = s * 0.48;
+            const eyeR = Math.max(1.0, s * 0.22);
 
             ctx.fillStyle = this.irisColor;
             ctx.beginPath();
@@ -659,14 +662,14 @@ function initBioCanvas() {
             }
             ctx.stroke();
 
-            // 3. Tronco esguio de Hylidae
+            // 3. Tronco arredondado de Hylidae
             ctx.fillStyle = this.baseColor;
             ctx.beginPath();
-            ctx.moveTo(this.size * 1.45, 0);
-            ctx.quadraticCurveTo(this.size * 0.95, -this.size * 0.85, -this.size * 0.15, -this.size * 0.8);
-            ctx.quadraticCurveTo(-this.size * 0.5, -this.size * 0.5, -this.size * 0.88, 0);
-            ctx.quadraticCurveTo(-this.size * 0.5, this.size * 0.5, -this.size * 0.15, this.size * 0.8);
-            ctx.quadraticCurveTo(this.size * 0.95, this.size * 0.85, this.size * 1.45, 0);
+            ctx.moveTo(this.size * 1.18, 0);
+            ctx.bezierCurveTo(this.size * 1.18, -this.size * 0.55, this.size * 0.65, -this.size * 0.88, -this.size * 0.15, -this.size * 0.78);
+            ctx.bezierCurveTo(-this.size * 0.55, -this.size * 0.70, -this.size * 0.86, -this.size * 0.36, -this.size * 0.86, 0);
+            ctx.bezierCurveTo(-this.size * 0.86, this.size * 0.36, -this.size * 0.55, this.size * 0.70, -this.size * 0.15, this.size * 0.78);
+            ctx.bezierCurveTo(this.size * 0.65, this.size * 0.88, this.size * 1.18, this.size * 0.55, this.size * 1.18, 0);
             ctx.closePath();
             ctx.fill();
 
