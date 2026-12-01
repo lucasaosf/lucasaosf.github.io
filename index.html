@@ -29,7 +29,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
         <!-- Leaflet Map CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous" referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="style.css?v=14.0">
+    <link rel="stylesheet" href="style.css?v=14.1">
     <noscript>
         <style>
             .fade-in { opacity: 1 !important; transform: none !important; }
@@ -340,7 +340,7 @@
                 <span class="metric-label" data-i18n="metric_years">Anos de experiência na área</span>
             </div>
             <div class="metric-item">
-                <span class="metric-number" data-target="6">6+</span>
+                <span class="metric-number" data-target="8">8+</span>
                 <span class="metric-label" data-i18n="metric_papers">Artigos Científicos</span>
             </div>
             <div class="metric-item">
@@ -496,12 +496,13 @@
                                 <span class="badge-status live">LIVE</span>
                             </div>
                             <h3>Cubagem Florestal Smalian</h3>
-                            <p data-i18n="desc_cubagem">Ferramenta digital de alta precisão para cálculo volumétrico de toras de madeira pelo método rigoroso de Smalian. Inclui banco de dados dendrológico de espécies nativas, interface otimizada para campo e geração automática de laudos e planilhas técnicas.</p>
+                            <p data-i18n="desc_cubagem">Aplicação PWA offline-first para dendrometria de toras (Smalian), pilhas multiponto e cargas rodoviárias. Inclui sincronização em nuvem (Firebase Firestore), balanço logístico de pátio por KM/estaca, partição nativas/exóticas e validação biométrica em R (R² = 0,99999).</p>
                             <div class="project-tags">
                                 <span>Dendrometria</span>
                                 <span>Smalian Formula</span>
-                                <span>JavaScript</span>
-                                <span>Relatórios Técnicos</span>
+                                <span>Firebase Sync</span>
+                                <span>Balanço Logístico</span>
+                                <span>Validação R</span>
                             </div>
                         </div>
                     </div>
@@ -637,29 +638,28 @@
                         </div>
                     </div>
 
-                    <!-- Projeto 8: VeriFile AI - Auditoria Forense Digital & Multi-IA -->
+                    <!-- Projeto 8: VeriFile AI - Auditoria Forense Digital & Multi-IA (Repositório Privado) -->
                     <div class="project-card" data-category="software">
                         <div class="project-img-wrapper">
                             <img src="assets/project-verifile.svg" alt="VeriFile AI Preview">
                             <div class="project-overlay">
-                                <a href="https://github.com/lucasaosf/IDENTIFICADOR-DE-IA" class="btn-view" target="_blank" rel="noopener noreferrer">
-                                    <i class="fa-brands fa-github"></i> Ver no GitHub
-                                </a>
+                                <span class="btn-badge"><i class="fa-solid fa-lock"></i> Projeto Privado</span>
                             </div>
                         </div>
                         <div class="project-info">
                             <div class="card-meta">
                                 <span class="badge-type"><i class="fa-solid fa-shield-halved"></i> Desktop &amp; Perícia Digital</span>
-                                <span class="badge-status production">Produção</span>
+                                <span class="badge-status production">Privado / Produção</span>
                             </div>
                             <h3>VeriFile AI: Auditoria Forense Digital &amp; Multi-IA</h3>
-                            <p data-i18n="desc_verifile">Suíte desktop forense para verificação de autenticidade documental e detecção de artefatos gerados por IA. Combina análise profunda de magic bytes, metadados EXIF/C2PA, OCR Tesseract local, ELA e consenso multi-provedor com cofre criptografado DPAPI.</p>
+                            <p data-i18n="desc_verifile">Suíte desktop proprietária para verificação de autenticidade documental e detecção de artefatos gerados por IA. Combina análise profunda de magic bytes, metadados EXIF/C2PA, OCR Tesseract local, ELA, ONNX Runtime local e consenso multi-provedor com cofre criptografado DPAPI.</p>
                             <div class="project-tags">
                                 <span>Python Desktop</span>
                                 <span>ONNX Runtime</span>
                                 <span>OCR Local</span>
                                 <span>Forense ELA</span>
                                 <span>Criptografia DPAPI</span>
+                                <span>Projeto Privado</span>
                             </div>
                         </div>
                     </div>
@@ -687,6 +687,31 @@
                                 <span>GIS / elevatr</span>
                                 <span>Ciência Cidadã</span>
                                 <span>Ciência Aberta</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projeto 10: Automação Cartográfica PyQGIS (QGIS 3.40 + Python) -->
+                    <div class="project-card" data-category="scripts">
+                        <div class="project-img-wrapper">
+                            <img src="assets/project-pyqgis.svg" alt="Automação Cartográfica PyQGIS Preview">
+                            <div class="project-overlay">
+                                <span class="btn-badge"><i class="fa-solid fa-layer-group"></i> Engine PyQGIS</span>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <div class="card-meta">
+                                <span class="badge-type"><i class="fa-solid fa-map-location-dot"></i> GIS &amp; Cartografia</span>
+                                <span class="badge-status production">Automação Local</span>
+                            </div>
+                            <h3>Automação Cartográfica PyQGIS (QGIS 3.40 + Python)</h3>
+                            <p data-i18n="desc_pyqgis">Engine em Python 3.12 integrada ao QGIS 3.40 para geração automatizada de mapas temáticos de uso interno e laudos ambientais. Renderiza camadas vetoriais sobre satélite em alta resolução, grade UTM SIRGAS 2000, legenda dinâmica e exportação em .QGZ, PDF e PNG 300 DPI.</p>
+                            <div class="project-tags">
+                                <span>Python 3.12</span>
+                                <span>PyQGIS 3.40</span>
+                                <span>SIRGAS 2000 UTM</span>
+                                <span>PDF / 300 DPI</span>
+                                <span>Geoprocessamento</span>
                             </div>
                         </div>
                     </div>
@@ -734,6 +759,58 @@
                         <div class="paper-actions">
                             <a href="https://github.com/lucasaosf/herpetofauna-de-ubatuba" target="_blank" rel="noopener noreferrer" class="paper-action-btn btn-pdf" title="Acessar repositório com dados e código R no GitHub">
                                 <i class="fa-brands fa-github"></i> Código &amp; Dados R
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Manuscrito Cubagem Florestal: Validação Biométrica & R (2026) -->
+                <div class="paper-card highlight-paper">
+                    <div class="paper-badge-strip">
+                        <span class="paper-journal">Manuscrito Técnico-Científico · 2026</span>
+                        <span class="paper-status discovery"><i class="fa-solid fa-tree"></i> Dendrometria + Validação R</span>
+                    </div>
+                    <h4>
+                        <a href="https://github.com/lucasaosf/cubagem-florestal" target="_blank" rel="noopener noreferrer" class="paper-title-link" title="Clique para ver o repositório e scripts R de validação">
+                            Biokuri Cubagem Florestal: Aplicação Web Progressiva (PWA) Offline-First para Dendrometria, Controle Logístico de Pátio e Cadeia de Custódia da Madeira
+                            <i class="fa-solid fa-arrow-up-right-from-square paper-title-icon"></i>
+                        </a>
+                    </h4>
+                    <p class="paper-authors"><strong>Aosf, L.</strong></p>
+                    <p class="paper-abstract" data-i18n="abstract_cubagem_paper">Desenvolvimento, formulação analítica e validação estatística em R da suíte Biokuri Cubagem Florestal: acurácia volumétrica (R² = 0,99999; RMSE = 0,0011 m³), redução de 80,5% no tempo de mensuração por tora (Wilcoxon p &lt; 0,0001) e balanço logístico de pátio.</p>
+                    <div class="paper-footer">
+                        <div class="paper-meta-left">
+                            <span class="paper-tag-meta">Silvicultura 4.0 &amp; Scripts R</span>
+                        </div>
+                        <div class="paper-actions">
+                            <a href="https://github.com/lucasaosf/cubagem-florestal" target="_blank" rel="noopener noreferrer" class="paper-action-btn btn-pdf" title="Acessar repositório do software e validação no GitHub">
+                                <i class="fa-brands fa-github"></i> Código &amp; Dados R
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Manuscrito em Revisão: Oliveira, Aosf & Campião (Reptiles & Amphibians, 2026) -->
+                <div class="paper-card">
+                    <div class="paper-badge-strip">
+                        <span class="paper-journal">Reptiles &amp; Amphibians · Em Revisão · 2026</span>
+                        <span class="paper-status natural-history"><i class="fa-solid fa-pen-to-square"></i> Revisões Requeridas</span>
+                    </div>
+                    <h4>
+                        <a href="https://www.researchgate.net/profile/Lucas-Aosf" target="_blank" rel="noopener noreferrer" class="paper-title-link" title="Perfil acadêmico no ResearchGate">
+                            New records of predation by <em>Erythrolamprus miliaris</em> on <em>Proceratophrys boiei</em> and <em>Carassius auratus</em>
+                            <i class="fa-solid fa-arrow-up-right-from-square paper-title-icon"></i>
+                        </a>
+                    </h4>
+                    <p class="paper-authors">Oliveira, G.; <strong>Aosf, L.</strong>; Campião, K. M.</p>
+                    <p class="paper-abstract" data-i18n="abstract_miliaris_predation">Novos registros tróficos de predação pela cobra-d'água (<em>Erythrolamprus miliaris</em>) sobre o sapo-de-chifres (<em>Proceratophrys boiei</em>) e peixe exótico (<em>Carassius auratus</em>), ampliando o conhecimento sobre ecologia alimentar de dipsadídeos.</p>
+                    <div class="paper-footer">
+                        <div class="paper-meta-left">
+                            <span class="paper-tag-meta">Em revisão editorial (ago. 2026)</span>
+                        </div>
+                        <div class="paper-actions">
+                            <a href="https://www.researchgate.net/profile/Lucas-Aosf" target="_blank" rel="noopener noreferrer" class="paper-action-btn btn-rg" title="Ver no ResearchGate">
+                                <i class="fa-brands fa-researchgate"></i> ResearchGate
                             </a>
                         </div>
                     </div>
@@ -869,7 +946,7 @@
                             <i class="fa-solid fa-arrow-up-right-from-square paper-title-icon"></i>
                         </a>
                     </h4>
-                    <p class="paper-authors">Amorim, L. G. S.; Prömel, V.; <strong>Aosf, L.</strong>; Kasperoviczus, K. N.; Almeida-Santos, S. M.</p>
+                    <p class="paper-authors">Amorim, L. G. S.; Prémel, V.; <strong>Aosf, L.</strong>; Kasperoviczus, K. N.; Almeida-Santos, S. M.</p>
                     <p class="paper-abstract" data-i18n="abstract_atrox_combat">Investigação pioneira sobre locomoção copulatória bimodal, mecânica reprodutiva e combate ritualizado macho-macho na jararaca-do-norte, correlacionando o dimorfismo sexual de tamanho ao conflito sexual em viperídeos neotropicais.</p>
                     <div class="paper-footer">
                         <div class="paper-meta-left">
@@ -1048,6 +1125,26 @@
                     </div>
                 </div>
 
+                <!-- Biosfera & Campanhas Recentes 2026 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h4>Biólogo Herpetólogo &amp; Consultor de Campo</h4>
+                            <span class="timeline-company">Biosfera &amp; Campanhas BioKuri 2026</span>
+                            <span class="timeline-date">Ago. – Dez. 2026 • São Paulo &amp; Paraná</span>
+                        </div>
+                        <p data-i18n="exp_biokuri_2026">Campanhas intensivas de herpetofauna e avifauna em 2026 pela Biosfera (busca ativa, nov.–dez. 2026) e frentes de levantamento e monitoramento em Jardinópolis, Sapopemba e Porto Feliz (Boa Vista Estates/SP).</p>
+                        <div class="timeline-tags">
+                            <span>Biosfera</span>
+                            <span>Herpetofauna</span>
+                            <span>Busca Ativa</span>
+                            <span>Jardinópolis &amp; Sapopemba</span>
+                            <span>Porto Feliz / SP</span>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Engpacto -->
                                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
@@ -1057,11 +1154,11 @@
                             <span class="timeline-company">Engpacto Solu&ccedil;&otilde;es Ambientais</span>
                             <span class="timeline-date">2023 &ndash; Atual &bull; SP &middot; PR</span>
                         </div>
-                        <p data-i18n="exp_engpacto">RT pelos grupos de herpetofauna e quiropterofauna em grandes obras de infraestrutura rodovi&aacute;ria &mdash; duplica&ccedil;&atilde;o da <strong>Rodovia dos Tamoios (Trecho Serra)</strong>, Contorno de Caraguatatuba e S&atilde;o Sebasti&atilde;o, duplica&ccedil;&atilde;o de rodovias no Paran&aacute;, extens&atilde;o da <strong>Rodovia Carvalho Pinto</strong> (Taubat&eacute;-Aparecida) &mdash;, complexos log&iacute;sticos (EIA/RIMA do Terminal Tatu/Cubat&atilde;o) e diagn&oacute;sticos ambientais para <strong>condom&iacute;nios e empreendimentos urban&iacute;sticos</strong>.</p>
+                        <p data-i18n="exp_engpacto">RT pelos grupos de herpetofauna e quiropterofauna em grandes obras de infraestrutura rodovi&aacute;ria &mdash; duplica&ccedil;&atilde;o da <strong>Rodovia dos Tamoios (Trecho Serra e Ubatuba)</strong>, Contorno de Caraguatatuba e S&atilde;o Sebasti&atilde;o, rodovias e contornos no Paran&aacute; (<strong>PR-170, BR-376, Contornos Apucarana e Calif&oacute;rnia</strong>), extens&atilde;o da <strong>Rodovia Carvalho Pinto</strong> (Taubat&eacute;-Aparecida) &mdash;, EIA Santos/Bertioga, complexos log&iacute;sticos (Terminal Tatu/Cubat&atilde;o) e diagn&oacute;sticos ambientais para <strong>condom&iacute;nios e empreendimentos urban&iacute;sticos</strong> (Morungaba e Pirituba).</p>
                         <div class="timeline-tags">
                             <span>Rodovia dos Tamoios</span>
-                            <span>Carvalho Pinto &amp; PR</span>
-                            <span>Condom&iacute;nios &amp; Urbanismo</span>
+                            <span>Carvalho Pinto &amp; PR-170/BR-376</span>
+                            <span>Santos / Bertioga &amp; Ubatuba</span>
                             <span>Gest&atilde;o de Licenciamento</span>
                             <span>Quir&oacute;pteros &amp; Herpeto</span>
                             <span>EIA/RIMA</span>
@@ -1173,9 +1270,9 @@
                         <div class="timeline-header">
                             <h4>Bi&oacute;logo Herpet&oacute;logo &amp; Mastozo&oacute;logo &middot; Setor Hidrel&eacute;trico</h4>
                             <span class="timeline-company">Cayman Ambiental Science &amp; Environment</span>
-                            <span class="timeline-date">2024 &ndash; 2026 &bull; Goi&aacute;s</span>
+                            <span class="timeline-date">2024 &ndash; 2026 &bull; Goi&aacute;s &middot; S&atilde;o Paulo</span>
                         </div>
-                        <p data-i18n="exp_cayman">Respons&aacute;vel t&eacute;cnico por mastofauna e herpetofauna no monitoramento e diagn&oacute;stico de empreendimentos hidrel&eacute;tricos em todas as tipologias &mdash; <strong>Usinas Hidrel&eacute;tricas (UHE)</strong>, <strong>Pequenas Centrais Hidrel&eacute;tricas (PCH Verde 2 &ndash; Rio Verde/GO)</strong> e <strong>Centrais Geradoras Hidrel&eacute;tricas (CGH)</strong> &mdash;, al&eacute;m de monitoramento faun&iacute;stico para a <strong>Mineradora Massari</strong>.</p>
+                        <p data-i18n="exp_cayman">Respons&aacute;vel t&eacute;cnico por mastofauna e herpetofauna no monitoramento e diagn&oacute;stico de empreendimentos hidrel&eacute;tricos em todas as tipologias &mdash; <strong>Usinas Hidrel&eacute;tricas (UHE)</strong>, <strong>Pequenas Centrais Hidrel&eacute;tricas (PCH Verde 2 &ndash; Rio Verde/GO)</strong> e <strong>Centrais Geradoras Hidrel&eacute;tricas (CGH)</strong> &mdash;, campanhas em <strong>Salto do Pirapora/SP</strong> (ago.&ndash;out. 2026) e monitoramento faun&iacute;stico para a <strong>Mineradora Massari</strong>.</p>
                         <div class="timeline-tags">
                             <span>Hidrel&eacute;tricas (UHE &middot; PCH &middot; CGH)</span>
                             <span>PCH Verde 2</span>
@@ -1709,10 +1806,20 @@
                 <div class="cert-card">
                     <div class="cert-icon"><i class="fa-solid fa-tree"></i></div>
                     <div class="cert-details">
-                        <span class="cert-issuer">IBAMA &amp; Fundação Bradesco • 2026</span>
-                        <h4>Manejo Florestal, Clima &amp; Bio-Dados</h4>
-                        <p data-i18n="cert_ibama_desc">Qualificação em Manejo Florestal Sustentável e Mudança do Clima (IBAMA), Administração de Bancos de Dados e Programação Python aplicada à bio-informação.</p>
+                        <span class="cert-issuer">IBAMA, Fundação Bradesco &amp; SSO • 2025 – 2026</span>
+                        <h4>Manejo Florestal, Clima, Python &amp; Bancos de Dados</h4>
+                        <p data-i18n="cert_ibama_desc">Qualificação em Manejo Florestal Sustentável e Mudança do Clima (IBAMA, 20h), Programação Python – Básico (18h) e Administrando Banco de Dados (15h) pela Fundação Bradesco, além de treinamentos operacionais de campo (NR-18, NR-06 EPIs, Direção Defensiva e SSO).</p>
                         <span class="cert-status completed" data-i18n="status_completed_qual">Qualificação Técnica</span>
+                    </div>
+                </div>
+
+                <div class="cert-card">
+                    <div class="cert-icon"><i class="fa-solid fa-trophy"></i></div>
+                    <div class="cert-details">
+                        <span class="cert-issuer">Conselho Federal de Biologia (CFBio) • 3ª ConfeBio • 2022</span>
+                        <h4>1º Lugar — Concurso Nacional de Fotografia CFBio</h4>
+                        <p data-i18n="cert_cfbio_desc">Premiação máxima nacional na categoria Profissional do Concurso de Fotografia da 3ª Conferência Nacional de Biologia (Brasília/DF, 2022), destacando o registro científico e artístico da fauna silvestre brasileira.</p>
+                        <span class="cert-status completed" data-i18n="status_award_cfbio">Prêmio Nacional · 1º Lugar</span>
                     </div>
                 </div>
 
@@ -1721,7 +1828,7 @@
                     <div class="cert-details">
                         <span class="cert-issuer">Acervo Científico Independente • 2012 – Atual</span>
                         <h4>Fotógrafo de Natureza &amp; Guia de Vida Silvestre</h4>
-                        <p data-i18n="cert_photo_desc">Mais de uma década documentando a biodiversidade brasileira com fotografia macro e de fauna, além de guiamento ornitológico especializado em Mata Atlântica.</p>
+                        <p data-i18n="cert_photo_desc">Mais de uma década documentando a biodiversidade brasileira com fotografia macro e de fauna, instrutoria em monitoramento de avifauna (2024) e guiamento ornitológico especializado em Mata Atlântica.</p>
                         <span class="cert-status completed" data-i18n="status_field_master">10+ Anos de Acervo</span>
                     </div>
                 </div>
@@ -1810,7 +1917,7 @@
         <!-- Leaflet Map JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="brazil-states.js?v=12.1"></script>
-    <script src="script.js?v=14.0"></script>
+    <script src="script.js?v=14.1"></script>
 </body>
 
 </html>
