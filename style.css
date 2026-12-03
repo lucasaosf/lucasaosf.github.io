@@ -852,6 +852,17 @@ h2 {
     line-height: 1.5;
 }
 
+.focus-content p a {
+    color: var(--bio-emerald);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    font-weight: 500;
+}
+
+.focus-content p a:hover {
+    color: var(--bio-green);
+}
+
 /* ==========================================================================
    METRICS & FIELD IMPACT STRIP
    ========================================================================== */
@@ -1126,6 +1137,18 @@ h2 {
 
 .project-card img[src*="project-ubatuba"] {
     object-position: center 45%;
+}
+
+.project-card img[src*="project-cayman-site"] {
+    object-fit: contain;
+    background: #ffffff;
+    padding: 0.85rem;
+}
+
+.project-card img[src*="project-natureza-site"] {
+    object-fit: contain;
+    background: #376037;
+    padding: 0.75rem;
 }
 
 .project-card:hover .project-img-wrapper img {

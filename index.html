@@ -29,7 +29,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
         <!-- Leaflet Map CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous" referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="style.css?v=14.2">
+    <link rel="stylesheet" href="style.css?v=14.4">
     <noscript>
         <style>
             .fade-in { opacity: 1 !important; transform: none !important; }
@@ -127,7 +127,7 @@
 
                         <p class="subtitle" data-i18n="header_roles">&lt;Pesquisador &middot; Taxonomista &middot; Gestor Ambiental &middot; Programador Entusiasta &middot; BioKuri&gt;</p>
                         <p class="description" data-i18n="desc_bio">
-                            Bi&oacute;logo (UNIFATEA), <strong>Especialista em Gest&atilde;o Ambiental (UNOPAR)</strong> e anilhador CEMAVE/ICMBio. <strong>Pesquisador, taxonomista e programador entusiasta</strong>. Especialista em fauna com foco central em <strong>Taxonomia &amp; Sistem&aacute;tica de Anf&iacute;bios Anuros</strong> e r&eacute;pteis, ampla atua&ccedil;&atilde;o em <strong>Mastofauna</strong> (m&eacute;dios e grandes mam&iacute;feros e quir&oacute;pteros/morcegos), e <strong>Ornitologia</strong>. No universo tecnol&oacute;gico, atua ativamente com <strong>RStudio, Python, JavaScript, Java e HTML</strong>, desenvolvendo softwares de campo (PWAs), pipelines de bioestat&iacute;stica e modelagem de biodiversidade.
+                            Bi&oacute;logo (UNIFATEA), <strong>Especialista em Gest&atilde;o Ambiental (UNOPAR)</strong> e anilhador CEMAVE/ICMBio. <strong>Pesquisador, taxonomista e programador entusiasta</strong>. Especialista em fauna com foco central em <strong>Taxonomia &amp; Sistem&aacute;tica de Anf&iacute;bios Anuros</strong> e r&eacute;pteis, ampla atua&ccedil;&atilde;o em <strong>Mastofauna</strong> (m&eacute;dios e grandes mam&iacute;feros e quir&oacute;pteros/morcegos), e <strong>Ornitologia</strong>. No universo tecnol&oacute;gico, atua ativamente com <strong>RStudio, Python, JavaScript, Java e HTML</strong>, desenvolvendo softwares de campo (PWAs), <strong>elabora&ccedil;&atilde;o e constru&ccedil;&atilde;o de sites institucionais</strong>, pipelines de bioestat&iacute;stica e modelagem de biodiversidade.
                         </p>
                         
                         <div class="credential-pills">
@@ -202,10 +202,10 @@
                     </div>
 
                     <div class="focus-item">
-                        <div class="focus-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                        <div class="focus-icon"><i class="fa-solid fa-laptop-code"></i></div>
                         <div class="focus-content">
-                            <h4 data-i18n="focus_apps_title">Engenharia de Softwares de Campo (PWAs)</h4>
-                            <p data-i18n="focus_apps_desc">Idealizador e arquiteto de PWAs como a <strong>Caderneta de Campo</strong> (georreferenciamento offline, listas de Mackinnon, exportação instantânea Excel) e <strong>Cubagem Florestal Smalian</strong>.</p>
+                            <h4 data-i18n="focus_apps_title">Engenharia de Softwares, PWAs &amp; Constru&ccedil;&atilde;o de Sites</h4>
+                            <p data-i18n="focus_apps_desc">Idealizador e arquiteto de PWAs como a <strong>Caderneta de Campo</strong> e <strong>Cubagem Florestal Smalian</strong>, al&eacute;m da <strong>elabora&ccedil;&atilde;o e constru&ccedil;&atilde;o de sites institucionais completos</strong>, como os portais da <a href="https://caymanambiental.eco.br" target="_blank" rel="noopener noreferrer">Cayman Ambiental (caymanambiental.eco.br)</a> e da <a href="https://naturezaselvagem.bio.br" target="_blank" rel="noopener noreferrer">Natureza Selvagem (naturezaselvagem.bio.br)</a>.</p>
                         </div>
                     </div>
                     <div class="focus-item highlight-box drone-card">
@@ -411,7 +411,7 @@
                 <h2><i class="fa-solid fa-flask-vial neon-green-icon"></i> <span data-i18n="header_projects">Soluções Desenvolvidas &amp; Softwares</span></h2>
                 <div class="projects-filter-bar">
                     <button class="filter-btn active" data-filter="all" data-i18n="filter_all">Todos</button>
-                    <button class="filter-btn" data-filter="software" data-i18n="filter_software">Softwares &amp; PWAs</button>
+                    <button class="filter-btn" data-filter="software" data-i18n="filter_software">Softwares, Sites &amp; PWAs</button>
                     <button class="filter-btn" data-filter="scripts" data-i18n="filter_scripts">Scripts &amp; Automação</button>
                     <button class="filter-btn" data-filter="science" data-i18n="filter_science">Pesquisa &amp; Ecologia</button>
                 </div>
@@ -712,6 +712,60 @@
                                 <span>SIRGAS 2000 UTM</span>
                                 <span>PDF / 300 DPI</span>
                                 <span>Geoprocessamento</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projeto 11: Website Institucional - Cayman Ambiental -->
+                    <div class="project-card" data-category="software">
+                        <div class="project-img-wrapper">
+                            <img src="assets/project-cayman-site.webp" alt="Site Cayman Ambiental - Ciência e Meio Ambiente">
+                            <div class="project-overlay">
+                                <a href="https://caymanambiental.eco.br" class="btn-view" target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-solid fa-globe"></i> <span data-i18n="btn_visit_site">Visitar Site</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <div class="card-meta">
+                                <span class="badge-type"><i class="fa-solid fa-globe"></i> Site Institucional</span>
+                                <span class="badge-status live">caymanambiental.eco.br</span>
+                            </div>
+                            <h3>Website: Cayman — Ciência e Meio Ambiente</h3>
+                            <p data-i18n="desc_site_cayman">Elaboração e construção completa do website institucional da Cayman Ambiental. Desenvolvido com HTML5, Tailwind CSS, JavaScript, globo 3D interativo em Three.js, alternância de tema Dark/Light, portfólio técnico de serviços e conformidade LGPD.</p>
+                            <div class="project-tags">
+                                <span>HTML5 / Tailwind CSS</span>
+                                <span>Three.js 3D</span>
+                                <span>JavaScript</span>
+                                <span>Dark / Light</span>
+                                <span>LGPD &amp; SEO</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projeto 12: Website & Plataforma - Natureza Selvagem -->
+                    <div class="project-card" data-category="software">
+                        <div class="project-img-wrapper">
+                            <img src="assets/project-natureza-site.png" alt="Site Natureza Selvagem - Cursos de Herpetologia">
+                            <div class="project-overlay">
+                                <a href="https://naturezaselvagem.bio.br" class="btn-view" target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-solid fa-globe"></i> <span data-i18n="btn_visit_site">Visitar Site</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <div class="card-meta">
+                                <span class="badge-type"><i class="fa-solid fa-globe"></i> Site &amp; Plataforma Web</span>
+                                <span class="badge-status live">naturezaselvagem.bio.br</span>
+                            </div>
+                            <h3>Website: Natureza Selvagem — Herpetologia &amp; Cursos</h3>
+                            <p data-i18n="desc_site_natureza">Elaboração e construção do portal oficial da Natureza Selvagem para cursos de herpetologia e expedições científicas. Arquitetura moderna em React, TypeScript e Vite com catálogo interativo de cursos, guia de campo, quiz educativo e SEO completo.</p>
+                            <div class="project-tags">
+                                <span>React</span>
+                                <span>TypeScript</span>
+                                <span>Vite</span>
+                                <span>Tailwind CSS</span>
+                                <span>SEO / Open Graph</span>
                             </div>
                         </div>
                     </div>
@@ -1861,7 +1915,7 @@
                     <span class="contact-card-sub"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="contact_card_sub">VAMOS CONVERSAR?</span></span>
                     <h3 class="contact-card-title" data-i18n="contact_card_title">Entre em Contato</h3>
                     <div class="contact-card-divider"></div>
-                    <p class="contact-card-desc" data-i18n="contact_card_desc">Dispon&iacute;vel para diagn&oacute;sticos e monitoramento de fauna, laudos t&eacute;cnicos com ART, mapeamento a&eacute;reo por drone, solu&ccedil;&otilde;es ecol&oacute;gicas pela BioKuri e consultorias cient&iacute;ficas.</p>
+                    <p class="contact-card-desc" data-i18n="contact_card_desc">Dispon&iacute;vel para diagn&oacute;sticos e monitoramento de fauna, laudos t&eacute;cnicos com ART, mapeamento a&eacute;reo por drone, elabora&ccedil;&atilde;o e constru&ccedil;&atilde;o de sites institucionais, solu&ccedil;&otilde;es ecol&oacute;gicas pela BioKuri e consultorias cient&iacute;ficas.</p>
                     
                     <div class="contact-icons-grid">
                         <div class="contact-icons-row main-row">
@@ -1917,7 +1971,7 @@
         <!-- Leaflet Map JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="brazil-states.js?v=12.1"></script>
-    <script src="script.js?v=14.3"></script>
+    <script src="script.js?v=14.4"></script>
 </body>
 
 </html>
