@@ -1771,14 +1771,52 @@ function initFieldMap() {
         zIndexOffset: 1000
     }).addTo(map);
 
-    const liveTooltipHtml = '<div style="font-family:monospace; font-size:12px; line-height:1.4; padding:2px;">' +
-                            '<div style="display:inline-flex; align-items:center; gap:5px; background:rgba(0,255,136,0.18); border:1px solid #00ff88; padding:2px 7px; border-radius:10px; color:#00ff88; font-weight:bold; font-size:10px; letter-spacing:0.8px; margin-bottom:4px;">' +
-                            '<span style="width:6px; height:6px; border-radius:50%; background:#00ff88; box-shadow:0 0 6px #00ff88; animation:blinkRec 1s infinite alternate;"></span> ATUALMENTE AQUI' +
-                            '</div>' +
-                            '<div style="color:#ffffff; font-size:13px; font-weight:bold;">' + currentLoc.city + ' &bull; ' + currentLoc.state + '</div>' +
-                            '<div style="color:#a0aec0; font-size:10.5px; margin-top:2px;">' + currentLoc.desc + '</div>' +
-                            '<div style="color:#00ff88; font-size:10px; margin-top:3px;">' + currentLoc.coords[0].toFixed(4) + ', ' + currentLoc.coords[1].toFixed(4) + '</div>' +
-                            '</div>';
+    const escapeLocHtml = (str) => String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+
+    const buildLiveTooltipHtml = (loc) => {
+        const cityState = loc.state ? escapeLocHtml(loc.city) + ' &bull; ' + escapeLocHtml(loc.state) : escapeLocHtml(loc.city);
+        return '<div style="font-family:monospace; font-size:12px; line-height:1.4; padding:2px;">' +
+               '<div style="display:inline-flex; align-items:center; gap:5px; background:rgba(0,255,136,0.18); border:1px solid #00ff88; padding:2px 7px; border-radius:10px; color:#00ff88; font-weight:bold; font-size:10px; letter-spacing:0.8px; margin-bottom:4px;">' +
+               '<span style="width:6px; height:6px; border-radius:50%; background:#00ff88; box-shadow:0 0 6px #00ff88; animation:blinkRec 1s infinite alternate;"></span> ATUALMENTE AQUI' +
+               '</div>' +
+               '<div style="color:#ffffff; font-size:13px; font-weight:bold;">' + cityState + '</div>' +
+               '<div style="color:#a0aec0; font-size:10.5px; margin-top:2px;">' + escapeLocHtml(loc.desc) + '</div>' +
+               '<div style="color:#00ff88; font-size:10px; margin-top:3px;">' + loc.coords[0].toFixed(4) + ', ' + loc.coords[1].toFixed(4) + '</div>' +
+               '</div>';
+    };
+
+    const applyCurrentLocation = (locData) => {
+        if (!locData || !Array.isArray(locData.coords) || locData.coords.length < 2) return;
+        currentLoc.coords = [Number(locData.coords[0]), Number(locData.coords[1])];
+        if (locData.city) currentLoc.city = locData.city;
+        if (typeof locData.state === 'string') currentLoc.state = locData.state;
+        if (locData.status) currentLoc.desc = locData.status;
+
+        liveMarker.setLatLng(currentLoc.coords);
+        const updatedHtml = buildLiveTooltipHtml(currentLoc);
+        liveMarker.setTooltipContent(updatedHtml);
+        liveMarker.setPopupContent(updatedHtml);
+
+        const markerEl = liveMarker.getElement();
+        if (markerEl) {
+            const radarBox = markerEl.querySelector('.live-radar-container');
+            if (radarBox) {
+                radarBox.setAttribute('title', 'Localização Atual: ' + currentLoc.city + (currentLoc.state ? ' - ' + currentLoc.state : ''));
+            }
+        }
+
+        const txtEl = document.getElementById('map-current-loc-text');
+        if (txtEl && currentLoc.city) {
+            txtEl.textContent = currentLoc.city + (currentLoc.state ? ' • ' + currentLoc.state : '');
+        }
+    };
+
+    const liveTooltipHtml = buildLiveTooltipHtml(currentLoc);
 
     liveMarker.bindTooltip(liveTooltipHtml, {
         direction: 'top',
@@ -1811,22 +1849,30 @@ function initFieldMap() {
         });
     }
 
-    // Carrega dados dinâmicos de data/current-location.json (preparado para integracao Google Calendar)
+    // Carrega dados dinâmicos de data/current-location.json (com suporte a agendamento e integracao Google Calendar / GPS)
     fetch('data/current-location.json?v=' + Date.now())
         .then(res => res.json())
         .then(data => {
-            if (data && data.active && Array.isArray(data.coords)) {
-                currentLoc.coords = data.coords;
-                if (data.city) currentLoc.city = data.city;
-                if (data.state) currentLoc.state = data.state;
-                if (data.status) currentLoc.desc = data.status;
+            if (!data || !data.active) return;
 
-                liveMarker.setLatLng(data.coords);
-                const txtEl = document.getElementById('map-current-loc-text');
-                if (txtEl && data.city) {
-                    txtEl.textContent = data.city + ' • ' + (data.state || '');
+            const scheduled = data.scheduled;
+            if (scheduled && scheduled.activateAt && Array.isArray(scheduled.coords)) {
+                const activateTs = new Date(scheduled.activateAt).getTime();
+                if (!Number.isNaN(activateTs)) {
+                    const remainingMs = activateTs - Date.now();
+                    if (remainingMs <= 0) {
+                        applyCurrentLocation(scheduled);
+                        return;
+                    }
+                    applyCurrentLocation(data);
+                    if (remainingMs <= 86400000) {
+                        setTimeout(() => applyCurrentLocation(scheduled), remainingMs);
+                    }
+                    return;
                 }
             }
+
+            applyCurrentLocation(data);
         })
         .catch(() => {});
 }
