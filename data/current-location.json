@@ -1,18 +1,13 @@
 {
   "active": true,
-  "city": "Ourinhos",
+  "city": "Ubatuba",
   "state": "SP",
-  "label": "Ourinhos – SP",
-  "status": "Localização Atual / Em Operação",
-  "coords": [-22.9794, -49.8706],
-  "scheduled": {
-    "activateAt": "2026-12-06T06:00:00-03:00",
-    "city": "Ubatuba",
-    "state": "SP",
-    "label": "Ubatuba – SP",
-    "status": "Em Operação em Campo • Litoral Norte",
-    "coords": [-23.4332, -45.0834]
-  },
-  "source": "scheduled",
-  "updatedAt": "2026-12-05T12:45:00Z"
+  "label": "Ubatuba – SP",
+  "status": "Em Operação em Campo",
+  "coords": [
+    -23.3977,
+    -45.082
+  ],
+  "source": "manual-gps",
+  "updatedAt": "2026-12-05T13:51:15Z"
 }
