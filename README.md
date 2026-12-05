@@ -4,6 +4,8 @@ Portfólio científico e profissional de **Lucas Aøsf (Lucas José Alves de Oli
 
 🌐 **Acesse o portfólio online:** [https://lucasaosf.github.io/](https://lucasaosf.github.io/)
 
+[![Atualizar Distribuição](https://img.shields.io/badge/📍_Atualizar_Distribuição-Executar_no_GitHub_Actions-00C853?style=for-the-badge)](https://github.com/lucasaosf/lucasaosf.github.io/actions/workflows/update-location.yml)
+
 ---
 
 ## 🔬 Pilares de Atuação em Destaque
