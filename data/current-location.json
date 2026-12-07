@@ -1,13 +1,13 @@
 {
   "active": true,
-  "city": "Ourinhos",
+  "city": "Ubatuba",
   "state": "SP",
-  "label": "Ourinhos – SP",
-  "status": "Base Operacional / Em Operação",
+  "label": "Ubatuba – SP",
+  "status": "Em Operação em Campo",
   "coords": [
-    -22.9794,
-    -49.8706
+    -23.3977,
+    -45.082
   ],
   "source": "manual-gps",
-  "updatedAt": "2026-12-05T13:56:38Z"
+  "updatedAt": "2026-12-07T10:16:37Z"
 }
