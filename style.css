@@ -2037,6 +2037,24 @@ h2 {
     box-shadow: 0 8px 24px rgba(223, 183, 108, 0.55), 0 0 16px rgba(223, 183, 108, 0.35);
 }
 
+.contact-circle-btn.orcid:hover {
+    background: #a6ce39;
+    color: #072015;
+    border-color: #a6ce39;
+    box-shadow: 0 8px 24px rgba(166, 206, 57, 0.55), 0 0 16px rgba(166, 206, 57, 0.35);
+}
+
+.contact-circle-btn.researchgate:hover {
+    background: #00ccbb;
+    color: #072015;
+    border-color: #00ccbb;
+    box-shadow: 0 8px 24px rgba(0, 204, 187, 0.55), 0 0 16px rgba(0, 204, 187, 0.35);
+}
+
+.socials.contact-icons-grid {
+    margin-top: 1.15rem;
+}
+
 @media (max-width: 480px) {
     .contact-connect-card {
         padding: 1.75rem 1.15rem 1.65rem;
